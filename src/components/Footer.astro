@@ -1,0 +1,58 @@
+---
+import Logo from './Logo.astro';
+import { SITE, mailto } from '../config';
+
+const index = [
+  { href: '#top', label: 'Workflow' },
+  { href: '#proof', label: 'Proof' },
+  { href: '#arcs', label: 'True arcs' },
+  { href: '#outputs', label: 'Outputs' },
+  { href: '#air-gapped', label: 'Air-gapped' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#notes', label: 'Notes' },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="foot" aria-labelledby="foot-brand">
+  <div class="container">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="brand brand--lg" href="#top" id="foot-brand">
+          <Logo />
+          <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
+        </a>
+        <p class="tb__tag">Legacy paper blueprints, rebuilt as real 2D geometry.</p>
+        <a class="btn btn--primary btn--sm" href={SITE.appUrl}>Upload a drawing</a>
+      </div>
+
+      <div class="tb__cell tb__index">
+        <span class="tb__k">Sheet index</span>
+        <ul>
+          {index.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="tb__cell"><span class="tb__k">Part name</span><span class="tb__v">ZAiFi CAD</span></div>
+      <div class="tb__cell"><span class="tb__k">Material</span><span class="tb__v">Rust</span></div>
+      <div class="tb__cell"><span class="tb__k">Scale</span><span class="tb__v">1:1</span></div>
+      <div class="tb__cell"><span class="tb__k">Output</span><span class="tb__v">DXF R2018, SVG, JSON</span></div>
+
+      <div class="tb__cell tb__wide">
+        <span class="tb__k">Drawn by</span>
+        <span class="tb__v">{SITE.company}</span>
+        <span class="tb__s">{SITE.city}</span>
+      </div>
+      <div class="tb__cell">
+        <span class="tb__k">Contact</span>
+        <a class="tb__v tb__link" href={mailto('Hello from the ZAiFi CAD site')}>{SITE.contactEmail}</a>
+        {SITE.linkedin && <a class="tb__s tb__link" href={SITE.linkedin} rel="noopener">LinkedIn</a>}
+      </div>
+      <div class="tb__cell"><span class="tb__k">Drg. no.</span><span class="tb__v">ZF-001</span></div>
+      <div class="tb__cell"><span class="tb__k">Rev.</span><span class="tb__v">A, {year}</span></div>
+      <div class="tb__cell"><span class="tb__k">Sheet</span><span class="tb__v">1 of 1</span></div>
+    </div>
+    <p class="foot__legal">© {year} {SITE.company}. Strictly 2D: DXF R2018, layered SVG and CAD Sketch JSON. AutoCAD, SolidWorks, Fusion and QCAD are trademarks of their respective owners.</p>
+  </div>
+</footer>

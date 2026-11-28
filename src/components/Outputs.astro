@@ -1,0 +1,29 @@
+---
+import OutputFormats from './react/OutputFormats';
+---
+
+<section class="section section--rule" id="outputs" aria-labelledby="outputs-h">
+  <div class="container">
+    <div class="section-head" data-chap="Outputs">
+      <h2 id="outputs-h" class="t-h2" data-reveal>Opens straight in your CAD.</h2>
+      <p class="t-lead">
+        Native AutoCAD DXF R2018, color-coded ASME layered SVG and CAD Sketch JSON. Ready for AutoCAD,
+        SolidWorks, Fusion, QCAD and 2D laser or CNC CAM.
+      </p>
+    </div>
+
+    <div class="outputs__formats">
+      <OutputFormats client:visible />
+      <div class="opens">
+        <p class="opens__label">Opens in</p>
+        <ul class="opens__list">
+          <li>AutoCAD</li>
+          <li>SolidWorks</li>
+          <li>Fusion</li>
+          <li>QCAD</li>
+          <li>2D laser and CNC CAM</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import MobileMenu from './react/MobileMenu';
+import { SITE, mailto } from '../config';
+
+const links = [
+  { href: '#top', label: 'Workflow' },
+  { href: '#proof', label: 'Proof' },
+  { href: '#arcs', label: 'True arcs' },
+  { href: '#outputs', label: 'Outputs' },
+  { href: '#air-gapped', label: 'Air-gapped' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
+];
+const pilotHref = mailto('ZAiFi CAD pilot');
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__bar">
+    <a class="brand" href="#top" aria-label="ZAiFi CAD, back to top">
+      <Logo />
+      <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <ul>
+        {links.map((l) => <li><a href={l.href} data-navlink={l.href.slice(1)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__pilot" href={pilotHref}>Book a pilot</a>
+      <a class="btn btn--primary btn--sm nav__cta" href={SITE.appUrl}>Upload a drawing</a>
+      <MobileMenu client:media="(max-width: 1100px)" links={links} pilotHref={pilotHref} />
+    </div>
+  </div>
+</header>

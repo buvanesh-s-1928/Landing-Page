@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Problem from '../components/Problem.astro';
+import Proof from '../components/Proof.astro';
+import Arcs from '../components/Arcs.astro';
+import Outputs from '../components/Outputs.astro';
+import Airgap from '../components/Airgap.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import Notes from '../components/Notes.astro';
+import Try from '../components/Try.astro';
+import Footer from '../components/Footer.astro';
+import TitleCard from '../components/TitleCard.astro';
+import StickyCta from '../components/react/StickyCta';
+import { FAQ, META } from '../content';
+import { SITE } from '../config';
+
+const base = (Astro.site ?? new URL(SITE.url)).toString().replace(/\/$/, '');
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${base}/#org`,
+      name: SITE.company,
+      url: base,
+      brand: { '@type': 'Brand', name: SITE.name },
+      address: { '@type': 'PostalAddress', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${base}/#app`,
+      name: SITE.name,
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Web browser; Docker (on-premise, air-gapped)',
+      description: META.description,
+      publisher: { '@id': `${base}/#org` },
+      featureList: [
+        'Legacy paper blueprint scan to 2D CAD reconstruction',
+        'Stain, crease and speck cleanup in under 3.0 seconds',
+        'True circular arcs via Pratt circle fitting; lines via total least squares',
+        'Deterministic 11-stage Rust solver, no generative AI',
+        'AutoCAD DXF R2018, ASME layered SVG and CAD Sketch JSON output',
+        'Air-gapped on-premise Docker deployment with 0 outbound sockets',
+      ],
+      offers: [
+        { '@type': 'Offer', name: 'Free 2D Browser Preview', price: '0', priceCurrency: 'USD' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<Base title={META.title} description={META.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Proof />
+    <Problem />
+    <Arcs />
+    <Outputs />
+    <Airgap />
+    <Pricing />
+    <Faq />
+    <Notes />
+    <Try />
+  </main>
+  <Footer />
+  <TitleCard />
+  <StickyCta client:idle />
+  <script>
+    import '../scripts/motion';
+  </script>
+</Base>

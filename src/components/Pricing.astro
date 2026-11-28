@@ -1,0 +1,47 @@
+---
+import { PLANS } from '../content';
+import { mailto } from '../config';
+---
+
+<section class="section section--rule" id="pricing" aria-labelledby="pricing-h">
+  <div class="container">
+    <div class="section-head" data-chap="Pricing">
+      <h2 id="pricing-h" class="t-h2" data-reveal>Start with one drawing.</h2>
+      <p class="t-lead">
+        Three ways in, laid out like a parts list: a free browser preview today, batch export for shops,
+        and an offline deployment for plants.
+      </p>
+    </div>
+
+    <div class="bom-wrap">
+      <table class="bom">
+        <caption class="sr-only">ZAiFi CAD plans</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="bom__item">Item</th>
+            <th scope="col">Plan</th>
+            <th scope="col">Best for</th>
+            <th scope="col">What you get</th>
+            <th scope="col">Price</th>
+            <th scope="col"><span class="sr-only">Action</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {PLANS.map((p) => (
+            <tr class={p.item === 1 ? 'is-free' : undefined}>
+              <td class="bom__item t-num">{p.item}</td>
+              <th scope="row" class="bom__name">{p.name}</th>
+              <td class="bom__for" data-label="Best for">{p.for}</td>
+              <td class="bom__inc" data-label="What you get">{p.includes}</td>
+              <td class="bom__price" data-label="Price">{p.price}{p.item === 1 && <span class="stamp" aria-hidden="true">Free</span>}</td>
+              <td class="bom__act">
+                <a class={`btn btn--${p.kind} btn--sm`} href={p.href ?? mailto(p.subject ?? 'ZAiFi CAD')}>{p.cta}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="t-small bom__note">Shop & CAD Pro is in early access. Plant deployments start as a custom pilot. Strictly 2D: no 3D STEP or STL output.</p>
+  </div>
+</section>

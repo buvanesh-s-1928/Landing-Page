@@ -1,0 +1,23 @@
+# ZAiFi CAD
+
+> ZAiFi CAD is a strictly 2D legacy-blueprint-to-CAD reconstruction engine built in Rust, by ZAiFi Business Solutions Pvt. Ltd. (Coimbatore, India). It turns torn, coffee-stained paper blueprint scans into clean, editable AutoCAD DXF R2018 and layered SVG with true circular arcs.
+
+## What it does
+- Cleans scans automatically: a vectorised 1D lookup-table cleanup removes coffee rings, folds and 4,000+ scan noise specks in under 3.0 seconds, with no manual pre-cleanup.
+- Fits real geometry: a deterministic 11-stage Rust solver fits straight edges with total least squares and curves with Pratt circular-arc fitting, producing closed 2D contours for laser and CNC CAM. No generative AI, so no hallucinated geometry.
+- Exports native files: AutoCAD DXF R2018, ASME color-coded layered SVG and CAD Sketch JSON, which open in AutoCAD, SolidWorks, Fusion, QCAD and 2D laser/CNC CAM software.
+- Runs air-gapped: an on-premise Docker deployment runs inside a factory LAN with 0 outbound sockets, no cloud upload and no model training on customer drawings.
+
+## Who it is for
+CNC machine shop owners, CAD drafting teams, manufacturing engineers and OEM plant heads with archives of legacy paper or PDF blueprints that would otherwise cost about $150 and 48 hours per drawing to redraft by hand.
+
+## Scope
+Strictly 2D. ZAiFi CAD does not output 3D STEP or STL.
+
+## Plans
+- Free 2D Browser Preview: $0, no signup, files up to 16 MB. https://cad.zai-fi.com/
+- Shop & CAD Pro: early access; batch DXF R2018 and ASME layered SVG export.
+- Air-Gapped Plant Docker: custom pilot; 100% offline LAN deployment.
+
+## How it differs from auto-tracers
+Raster auto-tracers trace stains as geometry and shatter curves into 48+ broken polyline segments. ZAiFi CAD fits exact circular arcs, so a circle is one CIRCLE entity and an arc is one ARC entity.

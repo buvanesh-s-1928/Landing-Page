@@ -1,0 +1,77 @@
+---
+import { mailto } from '../config';
+import TornEdge from './TornEdge.astro';
+---
+
+<section class="section airgap" id="air-gapped" aria-labelledby="airgap-h">
+  <TornEdge side="top" seed={11} />
+  <TornEdge side="bottom" seed={29} />
+  <div class="container">
+    <div class="section-head" data-chap="Air-gapped">
+      <h2 id="airgap-h" class="t-h2" data-reveal>Your drawings never leave the plant.</h2>
+      <p class="t-lead">
+        The plant deployment is a Docker container that runs inside your factory LAN, fully offline.
+        Nothing phones home.
+      </p>
+    </div>
+
+    <div class="airgap__grid">
+      <figure class="airgap__fig">
+        <svg class="airgap__svg" viewBox="0 0 680 360" role="img" aria-labelledby="airgap-svg-t">
+          <title id="airgap-svg-t">ZAiFi CAD runs inside the factory LAN between the scanner and the CAD and CAM workstations. The link to the internet is cut.</title>
+          <rect class="ag-lan" x="18" y="34" width="486" height="300" />
+          <text class="ag-cap" x="38" y="62">Factory LAN</text>
+
+          <g class="ag-node">
+            <rect x="44" y="132" width="122" height="70" />
+            <text x="105" y="161">Scanner or</text>
+            <text x="105" y="181">file share</text>
+          </g>
+          <g class="ag-node ag-node--us">
+            <rect x="196" y="112" width="140" height="110" />
+            <text x="266" y="152" class="ag-strong">ZAiFi CAD</text>
+            <text x="266" y="174">Docker container</text>
+            <text x="266" y="196" class="ag-dim">Rust solver</text>
+          </g>
+          <g class="ag-node">
+            <rect x="366" y="132" width="116" height="70" />
+            <text x="424" y="161">CAD and CAM</text>
+            <text x="424" y="181">workstations</text>
+          </g>
+
+          <path class="ag-flow" d="M166 167h24" /><path class="ag-head" d="M196 167l-10-4v8z" />
+          <path class="ag-flow" d="M336 167h24" /><path class="ag-head" d="M366 167l-10-4v8z" />
+          <text class="ag-note" x="266" y="262">Scans in, DXF R2018 out, on your hardware</text>
+
+          <path class="ag-out" d="M504 167h44" />
+          <path class="ag-out" d="M590 167h22" />
+          <path class="ag-x" d="M560 155l18 24M578 155l-18 24" />
+          <circle class="ag-net" cx="640" cy="167" r="24" />
+          <path class="ag-net" d="M616 167h48M640 143c-12 14-12 34 0 48M640 143c12 14 12 34 0 48" />
+          <text class="ag-cap ag-cap--r" x="640" y="214">Internet</text>
+          <text class="ag-red" x="569" y="132">0 outbound</text>
+          <text class="ag-red" x="569" y="148">sockets</text>
+        </svg>
+        <figcaption class="fig-caption"><b>Fig. 5</b><span>Air-gapped plant deployment. The container never opens a connection out.</span></figcaption>
+      </figure>
+
+      <dl class="airgap__facts">
+        <div>
+          <dt class="t-num">0</dt>
+          <dd><b>outbound sockets.</b> The container opens no connections to the internet.</dd>
+        </div>
+        <div>
+          <dt class="t-num">0</dt>
+          <dd><b>cloud uploads.</b> Scans are processed on your hardware and stay on your network.</dd>
+        </div>
+        <div>
+          <dt class="t-num">0</dt>
+          <dd><b>model training.</b> Your drawings are never used to train any model.</dd>
+        </div>
+        <div class="airgap__cta">
+          <a class="btn btn--light" href={mailto('Air-gapped plant pilot')}>Book an air-gapped pilot</a>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

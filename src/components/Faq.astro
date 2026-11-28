@@ -1,0 +1,16 @@
+---
+import Accordion from './react/Accordion';
+import { FAQ } from '../content';
+import { mailto } from '../config';
+---
+
+<section class="section section--rule" id="faq" aria-labelledby="faq-h">
+  <div class="container faq__grid">
+    <div class="faq__head" data-chap="FAQ">
+      <h2 id="faq-h" class="t-h2" data-reveal>Questions engineers ask first.</h2>
+      <p class="t-lead">Straight answers on tracers, AI, confidentiality and file formats.</p>
+      <p class="t-small faq__more">Something else? <a class="link" href={mailto('Question about ZAiFi CAD')}>Email the team</a>.</p>
+    </div>
+    <Accordion client:visible items={FAQ.map((f) => ({ title: f.q, body: f.a }))} defaultOpen={0} />
+  </div>
+</section>

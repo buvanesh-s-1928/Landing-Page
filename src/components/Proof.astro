@@ -1,0 +1,43 @@
+---
+/**
+ * Proof as a light-table shot: the output, printed on vellum, slides over the stained scan.
+ * Both sheets share one layout (the scan is aligned to the output), so every line lands on its ink.
+ * Scrubbed by scroll in motion.ts.
+ */
+const facts = [
+  ['Views', 'Front view, top view and section A-A'],
+  ['Title block', 'Part name, material, scale, drawing number, revision'],
+  ['Line types', 'Object, center, hidden and dimension, each on its own layer'],
+  ['Files', 'DXF R2018, layered SVG, CAD Sketch JSON'],
+];
+---
+
+<section class="proof" id="proof" aria-labelledby="proof-h" data-proof>
+  <div class="proof__stage">
+    <div class="proof__words">
+      <p class="chap__n">Proof</p>
+      <h2 id="proof-h" class="chap__h">File for file.</h2>
+      <p class="chap__d">The real BH-001 output, on vellum, laid over the stained scan it came from. Every line lands on its ink.</p>
+      <dl class="proof__facts">
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <p class="proof__orig">
+        Originals: <a class="link" href="/bh-001/scan.webp" target="_blank" rel="noopener">scan</a> and
+        <a class="link" href="/bh-001/output.webp" target="_blank" rel="noopener">output</a>. The scan is aligned to the output sheet for this overlay.
+      </p>
+    </div>
+
+    <div class="proof__table">
+      <figure class="proof__pile">
+        <img class="proof__scan" src="/bh-001/scan-aligned.webp" width="958" height="1412" loading="eager" decoding="async"
+          alt="The original BH-001 scan: a torn, coffee-stained hand drawing of a bearing housing." />
+        <div class="proof__vellum" data-proof-vellum>
+          <img src="/bh-001/output.webp" width="958" height="1412" loading="eager" decoding="async"
+            alt="ZAiFi CAD output for BH-001: front view, top view, section A-A and title block on color-coded layers." />
+          <span class="proof__tag proof__tag--out">Out</span>
+        </div>
+        <span class="proof__tag proof__tag--in">In</span>
+      </figure>
+    </div>
+  </div>
+</section>

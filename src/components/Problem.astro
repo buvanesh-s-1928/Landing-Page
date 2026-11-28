@@ -1,0 +1,36 @@
+---
+import CostCalculator from './react/CostCalculator';
+import { MATRIX } from '../content';
+const last = MATRIX.columns.length - 1;
+---
+
+<section class="section" id="bottleneck" aria-labelledby="bottleneck-h">
+  <div class="container">
+    <div class="section-head" data-chap="The bottleneck">
+      <h2 id="bottleneck-h" class="t-h2" data-reveal>$150 and 48 hours. For one drawing.</h2>
+      <p class="t-lead">
+        That is what a manual redraft costs today. Auto-tracers are faster, and hand back polyline soup.
+        Generative AI is faster still, and it guesses.
+      </p>
+    </div>
+
+    <div class="problem__grid">
+      <div class="problem__calc">
+        <CostCalculator client:visible />
+      </div>
+
+      <div class="methods" data-methods aria-label="How the ways of digitising a paper drawing compare">
+        {MATRIX.columns.map((c, i) => (
+          <article class={`method${i === last ? ' method--us' : ''}`} style={`--r:${[-2.2, 1.4, -1, 0.8][i]}deg`}>
+            <h3 class="method__name">{c}</h3>
+            <dl>
+              {MATRIX.rows.map((r) => (
+                <div><dt>{r.label}</dt><dd>{r.cells[i]}</dd></div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
