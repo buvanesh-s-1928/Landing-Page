@@ -43,7 +43,7 @@ export default function CostCalculator() {
   return (
     <div className="calc sheet">
       <div className="calc__top">
-        <label htmlFor={`${id}-range`} className="calc__label">Drawings in your archive</label>
+        <label htmlFor={`${id}-range`} className="calc__label">Old drawings you have</label>
         <output htmlFor={`${id}-range`} className="calc__n t-num">{n.toLocaleString('en-US')}</output>
       </div>
       <input
@@ -71,10 +71,10 @@ export default function CostCalculator() {
         ))}
       </div>
       <div className="calc__result">
-        <span className="calc__cap">Cost to redraft them by hand</span>
+        <span className="calc__cap">Cost to redraw them by hand</span>
         <motion.span className="calc__cost t-num" aria-live="polite">{text}</motion.span>
       </div>
-      <p className="calc__fine">At the going rate of $150 and 48 hours per 2D drawing.</p>
+      <p className="calc__fine">Based on about $150 and 48 hours per drawing.</p>
     </div>
   );
 }

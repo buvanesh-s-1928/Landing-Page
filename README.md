@@ -72,4 +72,10 @@ public/
   og.jpg                 1200 × 630 share image
 ```
 
+Chapter transitions and background motion live in `scripts/ambient.ts`, `styles/ambient.css`, `components/Ambient.astro` (one faint construction drawing per chapter) and `components/SectionCut.astro` (cutting-plane lines). The proof and cost sections slide over the stage above them; that extra screen is built into the section heights, so the scroll stories keep their pacing. Each chapter's words arrive in sequence (`scripts/motion.ts`).
+
+## Case studies
+
+One Markdown file each in `src/case-studies/`, built to `/case-studies/<file name>/`. The writing rules are in `case-studies/BRIEF.md` and the question backlog in `case-studies/prompts.md`. New files are `draft: true`: visible under `npm run dev`, left out of the live site, `sitemap.xml` and `llms.txt` until a person sets `draft: false`. A scheduled task on the maintainer's machine (`zaifi-case-study-draft`, Mondays 10:00) drafts the next one.
+
 Motion respects `prefers-reduced-motion` (the hero becomes one still: the rebuilt sheet with its layers lifted). The hero works without WebGL (CSS fallback) and without JavaScript (shows the rebuilt sheet).

@@ -2,13 +2,17 @@
 import Accordion from './react/Accordion';
 import { FAQ } from '../content';
 import { mailto } from '../config';
+import Ambient from './Ambient.astro';
+import SectionCut from './SectionCut.astro';
 ---
 
 <section class="section section--rule" id="faq" aria-labelledby="faq-h">
+  <SectionCut letter="C" />
+  <Ambient variant="bolts" />
   <div class="container faq__grid">
     <div class="faq__head" data-chap="FAQ">
-      <h2 id="faq-h" class="t-h2" data-reveal>Questions engineers ask first.</h2>
-      <p class="t-lead">Straight answers on tracers, AI, confidentiality and file formats.</p>
+      <h2 id="faq-h" class="t-h2" data-reveal>Common questions.</h2>
+      <p class="t-lead">Short answers about accuracy, privacy and file types.</p>
       <p class="t-small faq__more">Something else? <a class="link" href={mailto('Question about ZAiFi CAD')}>Email the team</a>.</p>
     </div>
     <Accordion client:visible items={FAQ.map((f) => ({ title: f.q, body: f.a }))} defaultOpen={0} />

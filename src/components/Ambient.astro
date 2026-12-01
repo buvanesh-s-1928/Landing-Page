@@ -1,0 +1,143 @@
+---
+/**
+ * Faint construction drawings that move behind a chapter, one per subject:
+ *   dial     48 hours going round (the cost of a manual redraft)
+ *   compass  a circle being fitted to ink points and struck with a compass
+ *   dxf      DXF group codes running past (the output format)
+ *   rule     a steel rule sliding as you scroll (the parts list)
+ *   bolts    a bolt circle turning
+ *   tls      a total-least-squares line settling onto its points (the engineering notes)
+ *   plotter  a pen plotter drawing a part
+ * Decoration only: hidden from assistive tech, paused off screen, still under reduced motion.
+ */
+import { fitCirclePratt, fitLineTLS, noisyArc, noisyLine, polyPath, type Pt } from '../lib/fit';
+
+interface Props { variant: 'dial' | 'compass' | 'dxf' | 'rule' | 'bolts' | 'tls' | 'plotter' }
+const { variant } = Astro.props;
+
+const f = (n: number) => Math.round(n * 10) / 10;
+const polar = (r: number, deg: number): Pt => [f(r * Math.cos((deg * Math.PI) / 180)), f(r * Math.sin((deg * Math.PI) / 180))];
+
+// compass: ink points round a bore, and the circle Pratt's method actually fits to them
+const ink = noisyArc(0, 0, 150, 0, 360, 64, 3.4, 7, [[200, 232], [318, 334]]);
+const fit = fitCirclePratt(ink);
+const R = f(fit.r);
+
+// tls: scattered ink and its real total-least-squares line
+const scatter = noisyLine([-190, 70], [190, -62], 34, 9, 23);
+const line = fitLineTLS(scatter);
+
+const dxf: Array<[string, string]> = [
+  ['0', 'SECTION'], ['2', 'ENTITIES'], ['0', 'LINE'], ['8', 'OBJECT'], ['10', '12.000'], ['20', '8.000'],
+  ['11', '128.000'], ['21', '8.000'], ['0', 'CIRCLE'], ['8', 'OBJECT'], ['10', '20.000'], ['20', '30.000'],
+  ['40', '7.000'], ['0', 'ARC'], ['8', 'OBJECT'], ['10', '107.000'], ['20', '57.000'], ['40', '3.000'],
+  ['50', '0.000'], ['51', '90.000'], ['0', 'LINE'], ['8', 'CENTER'], ['10', '10.000'], ['20', '30.000'],
+  ['11', '30.000'], ['21', '30.000'], ['0', 'ENDSEC'],
+];
+
+const PART = 'M40 250V70H150V150H330V120H440V250ZM95 110m-24 0a24 24 0 1 0 48 0a24 24 0 1 0-48 0';
+---
+
+<div class={`amb amb--${variant}`} data-amb aria-hidden="true">
+  {variant === 'dial' && (
+    <svg viewBox="-330 -330 660 660" focusable="false">
+      <circle r="300" class="amb-draw" pathLength="1" />
+      <circle r="214" class="amb-draw amb-draw--late" pathLength="1" />
+      {Array.from({ length: 48 }, (_, i) => (
+        <path d={`M0 -300V${i % 6 === 0 ? -272 : -286}`} transform={`rotate(${i * 7.5})`} />
+      ))}
+      {Array.from({ length: 8 }, (_, i) => {
+        const [x, y] = polar(250, i * 45 - 90);
+        return <text x={x} y={y}>{i * 6}</text>;
+      })}
+      <circle r="300" class="amb-sweep" pathLength="1" transform="rotate(-90)" />
+      <g class="amb-spin amb-spin--hand">
+        <path class="amb-red" d="M0 44V-282" />
+        <circle class="amb-red" r="9" />
+      </g>
+      <text class="amb-big" y="112">48 h</text>
+    </svg>
+  )}
+
+  {variant === 'compass' && (
+    <svg viewBox="-230 -230 460 460" focusable="false">
+      {ink.map(([x, y]) => <circle class="amb-ink" cx={f(x)} cy={f(y)} r="2.4" />)}
+      <path class="amb-centre" d="M-196 0H196M0-196V196" />
+      <circle class="amb-struck" cx={f(fit.cx)} cy={f(fit.cy)} r={R} pathLength="1">
+        <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.8;1" dur="11s" repeatCount="indefinite" />
+      </circle>
+      <g transform={`translate(${f(fit.cx)} ${f(fit.cy)})`}>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0;360;360" keyTimes="0;0.8;1" dur="11s" repeatCount="indefinite" />
+          <path class="amb-leg" d={`M0 0L${R / 2} ${-R * 0.9}L${R} 0M${R / 2} ${-R * 0.9}v-30`} />
+          <circle class="amb-leg" cx={R / 2} cy={-R * 0.9} r="8" />
+        </g>
+      </g>
+      <path class="amb-green" d={`M${polar(R, 140).join(' ')}L${polar(R, -40).join(' ')}`} />
+      <text class="amb-label" x="26" y="-34">Ø{f(fit.r / 3)}</text>
+    </svg>
+  )}
+
+  {variant === 'dxf' && (
+    <div class="amb-codes">
+      {[0, 1].map(() => dxf.map(([code, value]) => <p><i>{code}</i>{value}</p>))}
+    </div>
+  )}
+
+  {variant === 'rule' && (
+    <svg viewBox="0 0 2000 56" preserveAspectRatio="xMinYMin slice" focusable="false">
+      <path d="M0 1H2000" />
+      {Array.from({ length: 251 }, (_, i) => <path d={`M${i * 8} 1v${i % 10 === 0 ? 24 : i % 5 === 0 ? 17 : 10}`} />)}
+      {Array.from({ length: 25 }, (_, i) => <text x={i * 80 + 4} y="40">{i * 10}</text>)}
+    </svg>
+  )}
+
+  {variant === 'bolts' && (
+    <svg viewBox="-230 -230 460 460" focusable="false">
+      <g class="amb-spin amb-spin--slow">
+        <circle r="206" class="amb-draw" pathLength="1" />
+        <circle r="66" class="amb-draw amb-draw--late" pathLength="1" />
+        <circle r="146" class="amb-centre" />
+        {Array.from({ length: 6 }, (_, i) => {
+          const [x, y] = polar(146, i * 60);
+          return (
+            <g>
+              <circle cx={x} cy={y} r="23" />
+              <path class="amb-centre" d={`M${x - 34} ${y}h68M${x} ${y - 34}v68`} />
+            </g>
+          );
+        })}
+        <path class="amb-centre" d="M-226 0H226M0-226V226" />
+      </g>
+    </svg>
+  )}
+
+  {variant === 'tls' && (
+    <svg viewBox="-230 -130 460 260" focusable="false">
+      {scatter.map(([x, y]) => <circle class="amb-ink" cx={f(x)} cy={f(y)} r="2.6" />)}
+      <g class="amb-residuals">
+        {scatter.map(([x, y], i) => (
+          <path d={`M${f(x)} ${f(y)}L${f(x - line.res[i] * line.nrm[0])} ${f(y - line.res[i] * line.nrm[1])}`} />
+        ))}
+      </g>
+      <g class="amb-settle" style={`transform-origin:${f(line.cx)}px ${f(line.cy)}px`}>
+        <path class="amb-red" d={polyPath([line.start, line.end])} />
+      </g>
+      <text class="amb-label" x="-196" y="112">total least squares · rms {f(line.rms)}</text>
+    </svg>
+  )}
+
+  {variant === 'plotter' && (
+    <svg viewBox="0 0 480 300" focusable="false">
+      <path d="M12 24H468M12 34H468" />
+      <path class="amb-struck" d={PART} pathLength="1">
+        <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.85;1" dur="12s" repeatCount="indefinite" />
+      </path>
+      <g class="amb-pen">
+        <animateMotion path={PART} keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" dur="12s" repeatCount="indefinite" />
+        <circle class="amb-red" r="9" />
+        <path class="amb-red" d="M-16 0h32M0-16v32" />
+      </g>
+    </svg>
+  )}
+</div>

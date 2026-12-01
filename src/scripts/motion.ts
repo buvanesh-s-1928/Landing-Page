@@ -86,29 +86,42 @@ fontsReady.then(() => {
   gsap.fromTo(heroIns, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, delay: 0.42 });
 });
 
-/* ----------------------------------------------------- section headlines */
+/* --------------------------------------------- chapter words, in sequence */
+// A chapter's words arrive together: its label, the headline line by line, then the paragraph line by
+// line, then any details. Each split is undone once it has played, so the text is plain again.
 if (!reduced) {
+  root.classList.add('text-motion');
   fontsReady.then(() => {
-    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-      SplitText.create(el, {
-        type: 'lines',
-        mask: 'lines',
-        linesClass: 'split-line',
-        autoSplit: true,
-        onSplit(self) {
-          return gsap.from(self.lines, {
-            yPercent: 105,
-            duration: 0.95,
-            ease: 'expo.out',
-            stagger: 0.08,
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-          });
-        },
+    gsap.utils.toArray<HTMLElement>('.section-head, .faq__head, .try__copy, .proof__words').forEach((group) => {
+      const heading = group.querySelector<HTMLElement>('h2');
+      const paras = Array.from(group.querySelectorAll<HTMLElement>('.t-lead, .chap__d, .try__alt, .faq__more'));
+      const rows = Array.from(group.querySelectorAll<HTMLElement>('.proof__facts > div, .proof__orig'));
+      const split = (el: HTMLElement) =>
+        // aria off for paragraphs: their links must stay reachable while split
+        SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: el === heading ? 'auto' : 'none' });
+      const splits = [...(heading ? [heading] : []), ...paras].map(split);
+      const tl = gsap.timeline({ paused: true, onComplete: () => splits.forEach((x) => x.revert()) });
+      splits.forEach((x, i) => {
+        const isHeading = i === 0 && !!heading;
+        tl.from(x.lines, {
+          yPercent: 110,
+          duration: isHeading ? 0.95 : 0.8,
+          ease: 'expo.out',
+          stagger: isHeading ? 0.09 : 0.065,
+        }, isHeading ? 0.08 : 0.3 + (i - 1) * 0.18);
+      });
+      if (rows.length) tl.from(rows, { autoAlpha: 0, x: -18, duration: 0.7, ease: 'expo.out', stagger: 0.09 }, 0.6);
+      // trigger on the section: the proof and FAQ words are sticky, so their own position moves
+      const section = group.closest('section') ?? group;
+      ScrollTrigger.create({
+        trigger: section,
+        start: section.classList.contains('proof') ? 'top 58%' : 'top 70%',
+        once: true,
+        onEnter: () => { group.classList.add('is-in'); tl.play(); },
       });
     });
+    ScrollTrigger.refresh();
   });
-} else {
-  gsap.set('[data-reveal]', { autoAlpha: 1 });
 }
 
 /* ------------------------------------- proof: vellum slides over the scan */
@@ -130,7 +143,15 @@ if (proof) {
     const proxy = { p: 0 };
     gsap.to(proxy, {
       p: 1, ease: 'none', onUpdate: () => set(proxy.p),
-      scrollTrigger: { trigger: proof, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
+      scrollTrigger: {
+        trigger: proof, start: 'top top', scrub: 0.8,
+        // stop before the next sheet starts sliding over (the negative margin on #bottleneck)
+        end: () => {
+          const next = document.getElementById('bottleneck');
+          const overlap = next ? Math.max(0, -parseFloat(getComputedStyle(next).marginTop) || 0) : 0;
+          return `+=${Math.max(1, proof.offsetHeight - window.innerHeight - overlap)}`;
+        },
+      },
     });
   }
 }
@@ -182,7 +203,7 @@ if (fin) {
   const ease = (t: number) => t * t * (3 - 2 * t);
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
   const mix = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`;
-  const CAPS: Array<[number, string]> = [[0, 'A drawing from the archive.'], [0.1, 'Scanning.'], [0.36, 'Rebuilding as geometry.'], [0.56, 'Dimensioned.'], [0.84, 'ZAiFi CAD.']];
+  const CAPS: Array<[number, string]> = [[0, 'An old drawing.'], [0.1, 'Scanning it.'], [0.36, 'Redrawing it.'], [0.56, 'Adding sizes.'], [0.84, 'ZAiFi CAD.']];
   let lastCap = '';
 
   const apply = (p: number) => {

@@ -92,10 +92,10 @@ export default function ArcZoom() {
       <div className="arcz__panels">
         <figure className="arcz__panel sheet">
           <figcaption className="arcz__head">
-            <span className="arcz__name">Raster auto-tracer</span>
+            <span className="arcz__name">Typical tracing tool</span>
             <span className="arcz__pct t-num">{pct}%</span>
           </figcaption>
-          <svg className="arcz__svg" viewBox={vb} role="img" aria-label="A traced circle made of 48 short polyline segments with breaks and traced stain loops">
+          <svg className="arcz__svg" viewBox={vb} role="img" aria-label="A circle traced as 48 short, broken lines, with stain loops traced too">
             <Grid id={`${uid}a`} />
             {soup.stains.map((s, i) => (
               <path key={`s${i}`} d={polyPath(s, true)} className="arcz__soup arcz__soup--stain" vectorEffect="non-scaling-stroke" />
@@ -109,9 +109,9 @@ export default function ArcZoom() {
               ))}
           </svg>
           <dl className="arcz__facts">
-            <div><dt>Entity</dt><dd>LWPOLYLINE</dd></div>
-            <div><dt>Pieces</dt><dd className="t-num">{soup.segments} segments, {soup.runs.length} broken runs, {vertexCount} vertices, {soup.stains.length} traced stains</dd></div>
-            <div><dt>In CAM</dt><dd>Dozens of short G01 moves</dd></div>
+            <div><dt>Saved as</dt><dd>Short lines (polyline)</dd></div>
+            <div><dt>Pieces</dt><dd className="t-num">{soup.segments} short lines, {soup.runs.length} broken parts, {vertexCount} points, {soup.stains.length} traced stains</dd></div>
+            <div><dt>On a CNC</dt><dd>Many small stop-start moves</dd></div>
           </dl>
         </figure>
 
@@ -120,7 +120,7 @@ export default function ArcZoom() {
             <span className="arcz__name">ZAiFi CAD</span>
             <span className="arcz__pct t-num">{pct}%</span>
           </figcaption>
-          <svg className="arcz__svg" viewBox={vb} role="img" aria-label="One exact circle entity with its center mark and a diameter leader">
+          <svg className="arcz__svg" viewBox={vb} role="img" aria-label="One true circle with its center mark and diameter line">
             <Grid id={`${uid}b`} />
             <path d="M-118 0H118M0 -118V118" className="arcz__center" vectorEffect="non-scaling-stroke" />
             <circle cx="0" cy="0" r={R} className="arcz__arc" vectorEffect="non-scaling-stroke" />
@@ -130,9 +130,9 @@ export default function ArcZoom() {
             <circle cx={FX} cy={FY} r={mark * 1.6} className="arcz__snap" vectorEffect="non-scaling-stroke" style={{ opacity: z > 2.4 ? 1 : 0 }} />
           </svg>
           <dl className="arcz__facts">
-            <div><dt>Entity</dt><dd>CIRCLE</dd></div>
-            <div><dt>Pieces</dt><dd className="t-num">1 entity, Ø50.000, fitted with Pratt’s method</dd></div>
-            <div><dt>In CAM</dt><dd>Clean G02/G03 arcs</dd></div>
+            <div><dt>Saved as</dt><dd>One circle</dd></div>
+            <div><dt>Pieces</dt><dd className="t-num">1 circle, Ø50.000, measured from the ink</dd></div>
+            <div><dt>On a CNC</dt><dd>Smooth arc moves (G02/G03)</dd></div>
           </dl>
         </figure>
       </div>

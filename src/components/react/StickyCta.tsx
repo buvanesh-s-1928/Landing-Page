@@ -48,7 +48,7 @@ export default function StickyCta() {
         >
           <p className="sticky__text">
             <b>Got a stained drawing?</b>
-            <span>See it rebuilt free. No signup.</span>
+            <span>Get a clean copy free. No sign-up.</span>
           </p>
           <a className="btn btn--primary btn--sm" href={SITE.appUrl}>Upload a drawing</a>
           <button type="button" className="sticky__close" onClick={close} aria-label="Dismiss">

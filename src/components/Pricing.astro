@@ -1,15 +1,16 @@
 ---
 import { PLANS } from '../content';
 import { mailto } from '../config';
+import Ambient from './Ambient.astro';
 ---
 
 <section class="section section--rule" id="pricing" aria-labelledby="pricing-h">
+  <Ambient variant="rule" />
   <div class="container">
     <div class="section-head" data-chap="Pricing">
       <h2 id="pricing-h" class="t-h2" data-reveal>Start with one drawing.</h2>
       <p class="t-lead">
-        Three ways in, laid out like a parts list: a free browser preview today, batch export for shops,
-        and an offline deployment for plants.
+        Try it free today, convert many drawings at once for your shop, or run it inside your factory.
       </p>
     </div>
 
@@ -42,6 +43,6 @@ import { mailto } from '../config';
         </tbody>
       </table>
     </div>
-    <p class="t-small bom__note">Shop & CAD Pro is in early access. Plant deployments start as a custom pilot. Strictly 2D: no 3D STEP or STL output.</p>
+    <p class="t-small bom__note">Shop & CAD Pro is in early access. Factory setups start as a custom pilot. 2D only: no 3D STEP or STL files.</p>
   </div>
 </section>

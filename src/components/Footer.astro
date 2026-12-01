@@ -1,16 +1,19 @@
 ---
 import Logo from './Logo.astro';
 import { SITE, mailto } from '../config';
+import { listCaseStudies } from '../lib/caseStudies';
 
 const index = [
-  { href: '#top', label: 'Workflow' },
-  { href: '#proof', label: 'Proof' },
-  { href: '#arcs', label: 'True arcs' },
-  { href: '#outputs', label: 'Outputs' },
-  { href: '#air-gapped', label: 'Air-gapped' },
+  { href: '#top', label: 'How it works' },
+  { href: '#proof', label: 'Before & after' },
+  { href: '#arcs', label: 'True circles' },
+  { href: '#outputs', label: 'Your files' },
+  { href: '#air-gapped', label: 'Offline' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
   { href: '#notes', label: 'Notes' },
+  // appears once a study is published (drafts show it while developing)
+  ...((await listCaseStudies()).length ? [{ href: '/case-studies/', label: 'Case studies' }] : []),
 ];
 const year = new Date().getFullYear();
 ---
@@ -23,7 +26,7 @@ const year = new Date().getFullYear();
           <Logo />
           <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
         </a>
-        <p class="tb__tag">Legacy paper blueprints, rebuilt as real 2D geometry.</p>
+        <p class="tb__tag">Old paper drawings, turned into clean CAD files.</p>
         <a class="btn btn--primary btn--sm" href={SITE.appUrl}>Upload a drawing</a>
       </div>
 
@@ -53,6 +56,6 @@ const year = new Date().getFullYear();
       <div class="tb__cell"><span class="tb__k">Rev.</span><span class="tb__v">A, {year}</span></div>
       <div class="tb__cell"><span class="tb__k">Sheet</span><span class="tb__v">1 of 1</span></div>
     </div>
-    <p class="foot__legal">© {year} {SITE.company}. Strictly 2D: DXF R2018, layered SVG and CAD Sketch JSON. AutoCAD, SolidWorks, Fusion and QCAD are trademarks of their respective owners.</p>
+    <p class="foot__legal">© {year} {SITE.company}. 2D only: DXF, SVG and JSON files. AutoCAD, SolidWorks, Fusion and QCAD are trademarks of their respective owners.</p>
   </div>
 </footer>

@@ -7,20 +7,20 @@ import TornEdge from './TornEdge.astro';
   <TornEdge side="top" seed={11} />
   <TornEdge side="bottom" seed={29} />
   <div class="container">
-    <div class="section-head" data-chap="Air-gapped">
+    <div class="section-head" data-chap="Offline">
       <h2 id="airgap-h" class="t-h2" data-reveal>Your drawings never leave the plant.</h2>
       <p class="t-lead">
-        The plant deployment is a Docker container that runs inside your factory LAN, fully offline.
-        Nothing phones home.
+        We can install ZAiFi CAD on your own server, inside your factory network.
+        It works with no internet at all.
       </p>
     </div>
 
     <div class="airgap__grid">
       <figure class="airgap__fig">
         <svg class="airgap__svg" viewBox="0 0 680 360" role="img" aria-labelledby="airgap-svg-t">
-          <title id="airgap-svg-t">ZAiFi CAD runs inside the factory LAN between the scanner and the CAD and CAM workstations. The link to the internet is cut.</title>
+          <title id="airgap-svg-t">ZAiFi CAD runs inside your factory network, between the scanner and the CAD and CNC computers. There is no link to the internet.</title>
           <rect class="ag-lan" x="18" y="34" width="486" height="300" />
-          <text class="ag-cap" x="38" y="62">Factory LAN</text>
+          <text class="ag-cap" x="38" y="62">Your factory network</text>
 
           <g class="ag-node">
             <rect x="44" y="132" width="122" height="70" />
@@ -30,18 +30,24 @@ import TornEdge from './TornEdge.astro';
           <g class="ag-node ag-node--us">
             <rect x="196" y="112" width="140" height="110" />
             <text x="266" y="152" class="ag-strong">ZAiFi CAD</text>
-            <text x="266" y="174">Docker container</text>
-            <text x="266" y="196" class="ag-dim">Rust solver</text>
+            <text x="266" y="174">On your server</text>
+            <text x="266" y="196" class="ag-dim">Works offline</text>
           </g>
           <g class="ag-node">
             <rect x="366" y="132" width="116" height="70" />
-            <text x="424" y="161">CAD and CAM</text>
-            <text x="424" y="181">workstations</text>
+            <text x="424" y="161">CAD and CNC</text>
+            <text x="424" y="181">computers</text>
           </g>
 
           <path class="ag-flow" d="M166 167h24" /><path class="ag-head" d="M196 167l-10-4v8z" />
           <path class="ag-flow" d="M336 167h24" /><path class="ag-head" d="M366 167l-10-4v8z" />
-          <text class="ag-note" x="266" y="262">Scans in, DXF R2018 out, on your hardware</text>
+          <text class="ag-note" x="266" y="262">Scans go in, DXF files come out</text>
+          {[['M170 167H192', '0s'], ['M340 167H362', '0.9s']].map(([path, begin]) => (
+            <circle class="ag-packet" r="3.5" opacity="0">
+              <animateMotion path={path} begin={begin} dur="1.8s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" begin={begin} dur="1.8s" repeatCount="indefinite" />
+            </circle>
+          ))}
 
           <path class="ag-out" d="M504 167h44" />
           <path class="ag-out" d="M590 167h22" />
@@ -49,27 +55,27 @@ import TornEdge from './TornEdge.astro';
           <circle class="ag-net" cx="640" cy="167" r="24" />
           <path class="ag-net" d="M616 167h48M640 143c-12 14-12 34 0 48M640 143c12 14 12 34 0 48" />
           <text class="ag-cap ag-cap--r" x="640" y="214">Internet</text>
-          <text class="ag-red" x="569" y="132">0 outbound</text>
-          <text class="ag-red" x="569" y="148">sockets</text>
+          <text class="ag-red" x="569" y="132">No link to</text>
+          <text class="ag-red" x="569" y="148">the internet</text>
         </svg>
-        <figcaption class="fig-caption"><b>Fig. 5</b><span>Air-gapped plant deployment. The container never opens a connection out.</span></figcaption>
+        <figcaption class="fig-caption"><b>Fig. 5</b><span>Offline setup inside your factory. It never connects to the internet.</span></figcaption>
       </figure>
 
       <dl class="airgap__facts">
         <div>
           <dt class="t-num">0</dt>
-          <dd><b>outbound sockets.</b> The container opens no connections to the internet.</dd>
+          <dd><b>internet connections.</b> It never connects to anything outside your network.</dd>
         </div>
         <div>
           <dt class="t-num">0</dt>
-          <dd><b>cloud uploads.</b> Scans are processed on your hardware and stay on your network.</dd>
+          <dd><b>cloud uploads.</b> Your scans stay on your own computers.</dd>
         </div>
         <div>
           <dt class="t-num">0</dt>
-          <dd><b>model training.</b> Your drawings are never used to train any model.</dd>
+          <dd><b>AI training.</b> Your drawings are never used to train any model.</dd>
         </div>
         <div class="airgap__cta">
-          <a class="btn btn--light" href={mailto('Air-gapped plant pilot')}>Book an air-gapped pilot</a>
+          <a class="btn btn--light" href={mailto('Offline plant pilot')}>Book an offline pilot</a>
         </div>
       </dl>
     </div>

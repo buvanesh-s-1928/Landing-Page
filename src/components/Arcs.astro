@@ -1,17 +1,21 @@
 ---
 import ArcZoom from './react/ArcZoom';
+import Ambient from './Ambient.astro';
+import SectionCut from './SectionCut.astro';
 ---
 
 <section class="section section--rule" id="arcs" aria-labelledby="arcs-h">
+  <SectionCut letter="A" />
+  <Ambient variant="compass" />
   <div class="container">
-    <div class="section-head" data-chap="True arcs">
-      <h2 id="arcs-h" class="t-h2" data-reveal>A circle should be one entity, not forty-eight.</h2>
+    <div class="section-head" data-chap="True circles">
+      <h2 id="arcs-h" class="t-h2" data-reveal>A circle should be one circle, not 48 pieces.</h2>
       <p class="t-lead">
-        Auto-tracers shatter curves into 48+ broken polyline segments and trace the stains too.
-        ZAiFi CAD fits exact circular arcs with Pratt’s method. Zoom to 400% and compare.
+        Most tracing tools break a curve into dozens of short lines, and trace the stains too.
+        We turn each curve into one true circle or arc. Zoom in and compare.
       </p>
     </div>
     <ArcZoom client:visible />
-    <p class="fig-caption"><b>Fig. 2</b><span>The BH-001 bore as a typical raster trace (illustrative) and as ZAiFi CAD fits it.</span></p>
+    <p class="fig-caption"><b>Fig. 2</b><span>The bearing hole from the example: a typical tracing tool (illustration) and ZAiFi CAD.</span></p>
   </div>
 </section>

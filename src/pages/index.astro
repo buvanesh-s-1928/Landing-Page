@@ -38,15 +38,15 @@ const ld = {
       description: META.description,
       publisher: { '@id': `${base}/#org` },
       featureList: [
-        'Legacy paper blueprint scan to 2D CAD reconstruction',
-        'Stain, crease and speck cleanup in under 3.0 seconds',
-        'True circular arcs via Pratt circle fitting; lines via total least squares',
-        'Deterministic 11-stage Rust solver, no generative AI',
-        'AutoCAD DXF R2018, ASME layered SVG and CAD Sketch JSON output',
-        'Air-gapped on-premise Docker deployment with 0 outbound sockets',
+        'Turns scanned paper drawings into 2D CAD files (DXF R2018)',
+        'Removes stains, folds and specks in under 3 seconds',
+        'Draws true circles, arcs and straight lines measured from the ink (Pratt fit, total least squares)',
+        'No generative AI: a deterministic 11-stage Rust solver, so the same scan gives the same drawing',
+        'Outputs AutoCAD DXF R2018, layered SVG and JSON',
+        'Can run offline inside a factory network (Docker, 0 outbound sockets)',
       ],
       offers: [
-        { '@type': 'Offer', name: 'Free 2D Browser Preview', price: '0', priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Free browser preview', price: '0', priceCurrency: 'USD' },
       ],
     },
     {
@@ -77,5 +77,6 @@ const ld = {
   <StickyCta client:idle />
   <script>
     import '../scripts/motion';
+    import '../scripts/ambient';
   </script>
 </Base>

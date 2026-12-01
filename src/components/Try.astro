@@ -1,13 +1,15 @@
 ---
 import { SITE, mailto } from '../config';
+import Ambient from './Ambient.astro';
 ---
 
 <section class="section try" id="try" aria-labelledby="try-h">
+  <Ambient variant="plotter" />
   <div class="container try__grid">
     <div class="try__copy">
       <h2 id="try-h" class="t-h2" data-reveal>Bring your worst drawing.</h2>
-      <p class="t-lead">Coffee rings, folds, torn corners. Upload the scan and see it rebuilt as real 2D geometry in your browser.</p>
-      <p class="try__alt">Converting a whole archive, offline? <a class="link" href={mailto('Air-gapped plant pilot')}>Book an air-gapped pilot</a>.</p>
+      <p class="t-lead">Stains, folds, torn corners. Upload the scan and get it back as a clean 2D drawing in your browser.</p>
+      <p class="try__alt">A whole room of old drawings, and need to stay offline? <a class="link" href={mailto('Offline plant pilot')}>Book an offline pilot</a>.</p>
     </div>
     <div class="up">
       <div class="up__stack">
@@ -16,13 +18,13 @@ import { SITE, mailto } from '../config';
         <a class="up__zone" href={SITE.appUrl}>
           <span class="up__msg">
             <span class="up__big">Upload your scanned drawing</span>
-            <span class="up__meta"><u>Open the free preview</u>. Up to {SITE.maxUploadMB} MB, no signup.</span>
+            <span class="up__meta"><u>Open the free preview</u>. Up to {SITE.maxUploadMB} MB, no sign-up.</span>
           </span>
         </a>
       </div>
       <div class="up__actions">
         <a class="btn btn--primary" href={SITE.appUrl}>Upload a drawing</a>
-        <span class="t-small">Strictly 2D. Output as DXF R2018, layered SVG and CAD Sketch JSON.</span>
+        <span class="t-small">2D only. You get DXF, SVG and JSON files.</span>
       </div>
     </div>
   </div>

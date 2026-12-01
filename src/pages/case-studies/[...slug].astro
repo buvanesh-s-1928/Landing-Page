@@ -1,0 +1,81 @@
+---
+/** /case-studies/ (the list) and /case-studies/<file name>/ (one study). Nothing is built if nothing is published. */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import { listCaseStudies } from '../../lib/caseStudies';
+import { SITE } from '../../config';
+import '../../styles/case.css';
+
+export async function getStaticPaths() {
+  const studies = await listCaseStudies();
+  if (!studies.length) return [];
+  return [
+    { params: { slug: undefined }, props: { studies, study: null } },
+    ...studies.map((study) => ({ params: { slug: study.id }, props: { studies, study } })),
+  ];
+}
+
+const { studies, study } = Astro.props;
+const Content = study ? (await render(study)).Content : null;
+const title = study ? study.data.title : 'Case studies';
+const description = study
+  ? study.data.description
+  : 'Plain answers to the questions people ask about turning paper drawings into CAD files.';
+const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const base = (Astro.site ?? new URL(SITE.url)).toString().replace(/\/$/, '');
+const ld = study && {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: study.data.title,
+  description: study.data.description,
+  datePublished: study.data.date.toISOString().slice(0, 10),
+  mainEntityOfPage: `${base}/case-studies/${study.id}/`,
+  author: { '@type': 'Organization', name: SITE.company },
+  publisher: { '@type': 'Organization', name: SITE.company },
+};
+---
+
+<Base title={`${title} | ${SITE.name}`} description={description} preload={false}>
+  {ld && <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />}
+  <header class="case-bar">
+    <a class="brand" href="/" aria-label="ZAiFi CAD, home">
+      <Logo />
+      <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
+    </a>
+    <a class="btn btn--primary btn--sm" href={SITE.appUrl}>Upload a drawing</a>
+  </header>
+
+  <main id="main" class="case">
+    {study ? (
+      <article>
+        {study.data.draft && <p class="case-draft">Draft. Not on the live site until someone checks it and sets <code>draft: false</code>.</p>}
+        <p class="case-crumb"><a href="/case-studies/">Case studies</a></p>
+        <h1>{study.data.title}</h1>
+        <p class="case-lead">{study.data.description}</p>
+        <p class="case-meta">By the ZAiFi CAD team · <time datetime={study.data.date.toISOString().slice(0, 10)}>{day(study.data.date)}</time></p>
+        <div class="case-body">{Content && <Content />}</div>
+      </article>
+    ) : (
+      <section>
+        <h1>Case studies</h1>
+        <p class="case-lead">{description}</p>
+        <ul class="case-list">
+          {studies.map((s) => (
+            <li>
+              <a href={`/case-studies/${s.id}/`}>
+                <strong>{s.data.title}</strong>
+                <span>{s.data.description}</span>
+                {s.data.draft && <em>Draft</em>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </main>
+
+  <footer class="case-foot">
+    <p>© {new Date().getFullYear()} {SITE.company}, {SITE.city}. <a href="/">Back to the home page</a></p>
+  </footer>
+</Base>

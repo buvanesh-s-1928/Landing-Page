@@ -18,24 +18,31 @@ const SCAN = '/bh-001/scan-aligned.webp';
 const CLEAN = '/bh-001/scan-cleaned.webp';
 
 const LAYERS: Array<{ key: string; name: string; color: string; layers: Layer[] }> = [
-  { key: 'object', name: 'Object', color: 'var(--l-object)', layers: ['object', 'thin', 'hatch', 'border'] },
-  { key: 'center', name: 'Center', color: 'var(--red)', layers: ['center'] },
-  { key: 'hidden', name: 'Hidden', color: 'var(--blue)', layers: ['hidden'] },
-  { key: 'dim', name: 'Dimension', color: 'var(--green)', layers: ['dim'] },
+  { key: 'object', name: 'Outline', color: 'var(--l-object)', layers: ['object', 'thin', 'hatch', 'border'] },
+  { key: 'center', name: 'Center lines', color: 'var(--red)', layers: ['center'] },
+  { key: 'hidden', name: 'Hidden lines', color: 'var(--blue)', layers: ['hidden'] },
+  { key: 'dim', name: 'Sizes', color: 'var(--green)', layers: ['dim'] },
 ];
 
 const STEPS = [
-  { t: 'Clean', d: 'Coffee rings, folds and 4,000+ specks cleared in under 3.0 s. Nobody pre-cleans the scan.' },
-  { t: 'Fit', d: 'Total least squares for every edge. Pratt’s method for every arc. Nothing is guessed.' },
-  { t: 'Layer', d: 'Object, center, hidden and dimension lines, each on its own ASME layer.' },
-  { t: 'Export', d: 'AutoCAD DXF R2018, layered SVG and CAD Sketch JSON. Opens straight in your CAD.' },
+  { t: 'Clean', d: 'Coffee stains, folds and over 4,000 specks are removed in under 3 seconds. You do not need to clean the scan first.' },
+  { t: 'Redraw', d: 'Every straight edge becomes one clean line, and every curve a true circle or arc. Nothing is guessed.' },
+  { t: 'Sort', d: 'Outlines, center lines, hidden lines and sizes each go on their own layer, so you can switch them on or off.' },
+  { t: 'Download', d: 'You get DXF, SVG and JSON files. The DXF opens straight in AutoCAD and other CAD software.' },
 ];
 
 const FILES = [
-  { name: 'BH-001.dxf', sub: 'AutoCAD DXF R2018' },
-  { name: 'BH-001.svg', sub: 'ASME layered SVG' },
-  { name: 'BH-001.json', sub: 'CAD Sketch JSON' },
+  { name: 'BH-001.dxf', sub: 'For your CAD software' },
+  { name: 'BH-001.svg', sub: 'For viewing and printing' },
+  { name: 'BH-001.json', sub: 'For your own programs' },
 ];
+
+/** Scroll length of the hero story: the track, less the extra screen over which the next sheet slides in. */
+const travel = (root: HTMLElement) => {
+  const next = document.querySelector<HTMLElement>('.proof');
+  const overlap = next ? Math.max(0, -parseFloat(getComputedStyle(next).marginTop) || 0) : 0;
+  return Math.max(1, root.offsetHeight - window.innerHeight - overlap);
+};
 
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
 const seg = (p: number, a: number, b: number) => c01((p - a) / (b - a));
@@ -200,7 +207,7 @@ export default function CinematicHero() {
       p: 1,
       ease: 'none',
       onUpdate: () => apply(proxy.p),
-      scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.7 },
+      scrollTrigger: { trigger: root, start: 'top top', end: () => `+=${travel(root)}`, scrub: 0.7 },
     });
     return () => { tween.scrollTrigger?.kill(); tween.kill(); };
   }, [reduced]);
@@ -237,7 +244,7 @@ export default function CinematicHero() {
     const root = rootRef.current;
     if (!root) return;
     const top = root.getBoundingClientRect().top + window.scrollY;
-    const y = top + (root.offsetHeight - window.innerHeight) * frac;
+    const y = top + travel(root) * frac;
     const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } | null }).__lenis;
     if (lenis) lenis.scrollTo(y, { duration: 2.2 }); else window.scrollTo({ top: y, behavior: 'smooth' });
   };
@@ -249,14 +256,15 @@ export default function CinematicHero() {
         <div className="cine__words">
           <div className={`cine__cap cine__cap--intro${stage === 0 ? ' is-on' : ''}`} aria-hidden={stage !== 0} inert={stage !== 0}>
             <h1 id="hero-title" className="t-display cine__title">
-              Your legacy paper blueprints. Rebuilt as real 2D geometry.
+              <span>Turn paper drawings into CAD files.</span>{' '}
+              <span>No redrawing by hand.</span>
             </h1>
-            <p className="cine__sub">Stop paying $150 and 48 hours to redraft a 2D drawing.</p>
+            <p className="cine__sub">Redrawing one by hand costs about $150 and takes 48 hours. Just upload a scan instead.</p>
             <div className="cine__ctas">
               <a className="btn btn--primary" href={SITE.appUrl}>Upload a drawing</a>
-              <button type="button" className="btn btn--ghost" onClick={() => jumpTo(0.5)}>Watch it rebuild</button>
+              <button type="button" className="btn btn--ghost" onClick={() => jumpTo(0.5)}>See how it works</button>
             </div>
-            <p className="t-small cine__fine">Free 2D browser preview. No signup. Files up to {SITE.maxUploadMB}&nbsp;MB.</p>
+            <p className="t-small cine__fine">Free to try in your browser. No sign-up. Files up to {SITE.maxUploadMB}&nbsp;MB.</p>
           </div>
 
           {STEPS.map((s, i) => (
@@ -267,7 +275,7 @@ export default function CinematicHero() {
               {i === 3 && (
                 <div className="cine__ctas">
                   <a className="btn btn--primary" href={SITE.appUrl}>Upload a drawing</a>
-                  <a className="btn btn--ghost" href="#proof">See the real files</a>
+                  <a className="btn btn--ghost" href="#proof">See before and after</a>
                 </div>
               )}
             </div>
@@ -284,7 +292,7 @@ export default function CinematicHero() {
 
         {/* ---------------- the sheet */}
         <div className="cine__table">
-          <div className="cine__sheet" role="img" aria-label="The BH-001 bearing housing drawing: a torn, coffee-stained scan cleaned, rebuilt as 2D CAD geometry and separated into layers">
+          <div className="cine__sheet" role="img" aria-label="A torn, coffee-stained drawing of a bearing housing is cleaned, redrawn as CAD lines and split into layers">
             <div className="cine__paper" />
             <div className={`cine__raster${gl ? ' is-gl' : ''}`}>
               <img className="cine__scan" src={SCAN} width={SHEET.w} height={SHEET.h} alt="" fetchPriority="high" decoding="async" draggable={false} />
@@ -312,7 +320,7 @@ export default function CinematicHero() {
           </div>
         </div>
 
-        <p className="cine__hint" aria-hidden="true">Scroll to rebuild BH-001</p>
+        <p className="cine__hint" aria-hidden="true">Scroll to see it happen</p>
         <div className="cine__progress" aria-hidden="true"><span /></div>
       </div>
     </div>

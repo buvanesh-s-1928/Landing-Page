@@ -1,13 +1,17 @@
 ---
 import Accordion from './react/Accordion';
 import { NOTES } from '../content';
+import Ambient from './Ambient.astro';
+import SectionCut from './SectionCut.astro';
 ---
 
 <section class="section section--rule" id="notes" aria-labelledby="notes-h">
+  <SectionCut letter="D" />
+  <Ambient variant="tls" />
   <div class="container">
     <div class="section-head" data-chap="Notes">
       <h2 id="notes-h" class="t-h2" data-reveal>Engineering notes.</h2>
-      <p class="t-lead">Short explanations of the math behind the rebuild, from the people writing the solver.</p>
+      <p class="t-lead">Short, plain explanations of the math, from the people building it.</p>
     </div>
     <Accordion client:visible variant="notes" items={NOTES.map((n) => ({ title: n.title, summary: n.summary, body: n.body }))} />
   </div>

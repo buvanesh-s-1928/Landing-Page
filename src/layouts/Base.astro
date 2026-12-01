@@ -7,14 +7,17 @@ import '../styles/sections.css';
 import '../styles/islands.css';
 import '../styles/cinematic.css';
 import '../styles/finale.css';
+import '../styles/ambient.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
 import { SITE } from '../config';
 
 interface Props {
   title: string;
   description: string;
+  /** preload the hero scan: home page only */
+  preload?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, preload = true } = Astro.props;
 const base = Astro.site ?? new URL(SITE.url);
 const canonical = new URL(Astro.url.pathname, base).toString();
 const ogImage = new URL('/og.jpg', base).toString();
@@ -33,7 +36,7 @@ const ogImage = new URL('/og.jpg', base).toString();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/bh-001/scan-aligned.webp" as="image" type="image/webp" fetchpriority="high" />
+    {preload && <link rel="preload" href="/bh-001/scan-aligned.webp" as="image" type="image/webp" fetchpriority="high" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
