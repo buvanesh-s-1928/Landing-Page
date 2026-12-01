@@ -21,7 +21,7 @@ const Content = study ? (await render(study)).Content : null;
 const title = study ? study.data.title : 'Case studies';
 const description = study
   ? study.data.description
-  : 'Plain answers to the questions people ask about turning paper drawings into CAD files.';
+  : 'Plain answers to the questions people ask about turning paper drawings into CAD files. These are guides and worked examples, not customer stories.';
 const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const base = (Astro.site ?? new URL(SITE.url)).toString().replace(/\/$/, '');
 const ld = study && {

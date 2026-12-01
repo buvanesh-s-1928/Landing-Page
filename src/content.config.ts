@@ -11,6 +11,8 @@ const caseStudies = defineCollection({
     /** the answer in one or two sentences */
     description: z.string(),
     date: z.coerce.date(),
+    /** reading order among studies of the same date */
+    order: z.number().default(99),
     /** drafts are never built into the live site; set to false only after a person has checked it */
     draft: z.boolean().default(true),
   }),

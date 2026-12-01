@@ -17,6 +17,14 @@ Would a stranger with this problem be helped even if they never bought from us? 
 - A "case study" about a real drawing describes only what is visible or measured. If there is no real
   customer or real run, call it a worked example or a guide. Say what is not known.
 
+## Check the product before you describe its output
+
+An audit of cad.zai-fi.com on 1 December 2026 found that its DXF files did not open in AutoCAD 2021
+(0 of 6), had no arcs or circles (many short lines instead), did not use the written sizes, and
+that it offered a 3D STEP file. Until a newer test shows otherwise, **do not say what the files from
+the free preview contain or which programs open them**, whatever the list below says. Say what the
+tool is for, link the preview, and tell the reader to check the output.
+
 ## Facts you may state about ZAiFi CAD
 
 - Made by ZAiFi Business Solutions Pvt. Ltd., Coimbatore, India.

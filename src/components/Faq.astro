@@ -4,6 +4,9 @@ import { FAQ } from '../content';
 import { mailto } from '../config';
 import Ambient from './Ambient.astro';
 import SectionCut from './SectionCut.astro';
+import { listCaseStudies } from '../lib/caseStudies';
+
+const studies = await listCaseStudies();
 ---
 
 <section class="section section--rule" id="faq" aria-labelledby="faq-h">
@@ -17,4 +20,25 @@ import SectionCut from './SectionCut.astro';
     </div>
     <Accordion client:visible items={FAQ.map((f) => ({ title: f.q, body: f.a }))} defaultOpen={0} />
   </div>
+  {studies.length > 0 && (
+    <div class="container guides">
+      <div class="guides__head">
+        <h3>Longer answers</h3>
+        <a class="link" href="/case-studies/">All case studies</a>
+      </div>
+      <ul>
+        {studies.map((s) => <li><a href={`/case-studies/${s.id}/`}>{s.data.title}</a></li>)}
+      </ul>
+    </div>
+  )}
 </section>
+
+<style>
+  .guides { position: relative; margin-top: clamp(40px, 6vw, 72px); }
+  .guides__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .guides h3 { font-size: 1.25rem; font-weight: 560; letter-spacing: -0.01em; }
+  .guides ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); column-gap: clamp(24px, 4vw, 56px); margin: 0; padding: 0; list-style: none; }
+  .guides li { border-bottom: 1px solid var(--rule); }
+  .guides li a { display: block; padding: 14px 0; color: var(--ink-2); text-decoration: none; line-height: 1.4; }
+  .guides li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

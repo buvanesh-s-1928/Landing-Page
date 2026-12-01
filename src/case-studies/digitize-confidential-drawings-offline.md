@@ -1,0 +1,51 @@
+---
+title: How can I digitize confidential drawings without uploading them to the cloud?
+description: Keep every step on machines you control. Scan locally, then redraw or convert with software that still works with the network unplugged.
+date: 2026-12-01
+order: 4
+draft: false
+---
+
+## The short answer
+
+Do the whole job inside your own building. Scan on a local scanner, store the files on your own server, and redraw or convert with software that runs without an internet connection. Test that claim by unplugging the network.
+
+## Your options
+
+| Option | Do files leave your building? | Watch out for |
+| --- | --- | --- |
+| Redraw by hand in your own CAD | No | Slow, and takes a skilled person |
+| Conversion software installed on your own machines | Not if it truly works offline | "Desktop" software can still send data out. Test it |
+| An outside drafting service | Yes | Depends on the contract and on who sees the files |
+| A website where you upload the scan | Yes | Read the terms before you upload anything private |
+
+## Watch the scanning step
+
+Files often leave before conversion even starts. Some scanner and phone apps copy pictures to an online account on their own. Check those settings, or use a scanner that saves straight to your own computer.
+
+## Questions to ask any vendor
+
+1. Where is my drawing processed?
+2. Is it stored? Where, and for how long?
+3. Who can see it?
+4. Is it used to train any model?
+5. Does the software work with the network unplugged?
+6. Does it send anything out, such as a license check, usage data or error reports?
+
+Ask for the answers in writing.
+
+## Test it yourself
+
+1. Disconnect the machine from the network.
+2. Convert a drawing from start to finish.
+3. If it fails or stalls, it depends on something outside.
+4. Reconnect only if your IT team is happy with what it sends.
+
+## Where ZAiFi CAD fits
+
+- The [free preview](https://cad.zai-fi.com/) runs on our servers. **Do not upload confidential drawings to it.**
+- For private drawings we offer an offline edition that runs inside your factory network, with no internet connection. It is set up as a custom pilot. Test it the same way: unplugged.
+
+## When this is not the right choice
+
+If you have only a few private drawings, redrawing them in your own CAD program may be the simplest and safest answer.
