@@ -23,9 +23,8 @@ npm run preview    # serve dist/ locally
 
 | Where | What |
 | --- | --- |
-| `src/config.ts` | `url` (production origin), `contactEmail`, `linkedin` |
-| `astro.config.mjs` | `SITE_URL`, same origin as above (canonical URL and Open Graph image URL) |
-| `public/robots.txt`, `public/sitemap.xml` | Replace `https://zaifi.example` |
+| `src/config.ts` | `contactEmail`, `linkedin` |
+| Hosting | On Vercel the site's address comes from the project's production domain (`astro.config.mjs`); keep "Enable access to System Environment Variables" ticked. On another host, set `SITE_URL` there. It feeds canonical and Open Graph URLs, `sitemap.xml`, `robots.txt` and `llms.txt` |
 | `src/components/Logo.astro`, `public/favicon.svg` | Swap in the real logo if there is one (current mark is a bearing-housing pictogram) |
 
 Every "Upload a drawing" action links to the CAD app at `appUrl` in `src/config.ts` (https://cad.zai-fi.com/). The Free plan link in `src/content.ts` uses the same address.

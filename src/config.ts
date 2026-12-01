@@ -6,7 +6,7 @@ export const SITE = {
   company: 'ZAiFi Business Solutions Pvt. Ltd.',
   city: 'Coimbatore, India',
 
-  /** TODO: production origin, no trailing slash. Keep in sync with astro.config.mjs. */
+  /** Fallback only: the build takes the site's address from astro.config.mjs, which reads it from Vercel. */
   url: 'https://zaifi.example',
 
   /** The CAD app. Every "Upload a drawing" action on the site goes here. */
