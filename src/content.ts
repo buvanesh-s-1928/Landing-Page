@@ -70,7 +70,7 @@ export const PLANS = [
     includes: 'See your scan as a clean 2D drawing in your browser. No sign-up. Files up to 16 MB.',
     price: '$0',
     cta: 'Upload a drawing',
-    href: 'https://cad.zai-fi.com/',
+    href: 'https://sketch2cad-web.onrender.com/',
     kind: 'primary' as const,
   },
   {

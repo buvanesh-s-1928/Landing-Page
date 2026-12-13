@@ -3,7 +3,8 @@ import Logo from './Logo.astro';
 import MobileMenu from './react/MobileMenu';
 import { SITE, mailto } from '../config';
 
-const links = [
+const home = Astro.url.pathname === '/';
+const sections = [
   { href: '#top', label: 'How it works' },
   { href: '#proof', label: 'Before & after' },
   { href: '#arcs', label: 'True circles' },
@@ -12,18 +13,22 @@ const links = [
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
 ];
+const links = [
+  ...sections.map((l) => ({ ...l, href: home ? l.href : `/${l.href}` })),
+  { href: '/blog/', label: 'Blog' },
+];
 const pilotHref = mailto('ZAiFi CAD pilot');
 ---
 
 <header class="nav" data-nav>
   <div class="container nav__bar">
-    <a class="brand" href="#top" aria-label="ZAiFi CAD, back to top">
+    <a class="brand" href={home ? '#top' : '/'} aria-label="ZAiFi CAD, home">
       <Logo />
       <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
     </a>
     <nav class="nav__links" aria-label="Primary">
       <ul>
-        {links.map((l) => <li><a href={l.href} data-navlink={l.href.slice(1)}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} data-navlink={l.href.startsWith('#') ? l.href.slice(1) : undefined} aria-current={l.href === '/blog/' && !home ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
     </nav>
     <div class="nav__actions">

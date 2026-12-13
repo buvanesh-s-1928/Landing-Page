@@ -1,0 +1,24 @@
+---
+/** An article as a drawing sheet: figure, title, then a title block. */
+import Fig from './Fig.astro';
+import { day, readingMinutes, LAYER, type Study } from '../lib/caseStudies';
+
+interface Props { study: Study; no: number; featured?: boolean; heading?: 'h2' | 'h3' }
+const { study, no, featured = false, heading: H = 'h3' } = Astro.props;
+const date = study.data.updated ?? study.data.date;
+---
+
+<a class:list={['psheet', 'draw', featured && 'psheet--featured']} href={`/blog/${study.id}/`} data-cat={study.data.category} style={`--layer: var(${LAYER[study.data.category]})`}>
+  <span class="psheet__art"><Fig id={study.id} /></span>
+  <span class="psheet__body">
+    <span class="layer">{study.data.category}</span>
+    <H class="psheet__title">{study.data.title}</H>
+    <span class="psheet__desc">{study.data.description}</span>
+    <span class="psheet__go" aria-hidden="true">Read it →</span>
+  </span>
+  <span class="psheet__tb">
+    <span><i>Sheet</i>{String(no).padStart(2, '0')}</span>
+    <span><i>Date</i>{day(date)}</span>
+    <span><i>Read</i>{readingMinutes(study.body)} min</span>
+  </span>
+</a>

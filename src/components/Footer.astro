@@ -3,7 +3,8 @@ import Logo from './Logo.astro';
 import { SITE, mailto } from '../config';
 import { listCaseStudies } from '../lib/caseStudies';
 
-const index = [
+const home = Astro.url.pathname === '/';
+const sections = [
   { href: '#top', label: 'How it works' },
   { href: '#proof', label: 'Before & after' },
   { href: '#arcs', label: 'True circles' },
@@ -11,9 +12,11 @@ const index = [
   { href: '#air-gapped', label: 'Offline' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
-  { href: '#notes', label: 'Notes' },
-  // appears once a study is published (drafts show it while developing)
-  ...((await listCaseStudies()).length ? [{ href: '/case-studies/', label: 'Case studies' }] : []),
+];
+const index = [
+  ...sections.map((l) => ({ ...l, href: home ? l.href : `/${l.href}` })),
+  // appears once an article is published (drafts show it while developing)
+  ...((await listCaseStudies()).length ? [{ href: '/blog/', label: 'Blog' }] : []),
 ];
 const year = new Date().getFullYear();
 ---
@@ -22,7 +25,7 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="tb">
       <div class="tb__cell tb__brand">
-        <a class="brand brand--lg" href="#top" id="foot-brand">
+        <a class="brand brand--lg" href={home ? '#top' : '/'} id="foot-brand">
           <Logo />
           <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
         </a>

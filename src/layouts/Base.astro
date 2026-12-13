@@ -16,8 +16,9 @@ interface Props {
   description: string;
   /** preload the hero scan: home page only */
   preload?: boolean;
+  type?: 'website' | 'article';
 }
-const { title, description, preload = true } = Astro.props;
+const { title, description, preload = true, type = 'website' } = Astro.props;
 const base = Astro.site ?? new URL(SITE.url);
 const canonical = new URL(Astro.url.pathname, base).toString();
 const ogImage = new URL('/og.jpg', base).toString();
@@ -31,6 +32,9 @@ const ogImage = new URL('/og.jpg', base).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt" />
     <meta name="theme-color" content="#f1f3f2" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -38,7 +42,8 @@ const ogImage = new URL('/og.jpg', base).toString();
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     {preload && <link rel="preload" href="/bh-001/scan-aligned.webp" as="image" type="image/webp" fetchpriority="high" />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

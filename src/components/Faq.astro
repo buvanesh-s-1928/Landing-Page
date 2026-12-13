@@ -6,7 +6,7 @@ import Ambient from './Ambient.astro';
 import SectionCut from './SectionCut.astro';
 import { listCaseStudies } from '../lib/caseStudies';
 
-const studies = await listCaseStudies();
+const studies = (await listCaseStudies()).filter((s) => s.data.category !== 'Engineering note');
 ---
 
 <section class="section section--rule" id="faq" aria-labelledby="faq-h">
@@ -24,10 +24,10 @@ const studies = await listCaseStudies();
     <div class="container guides">
       <div class="guides__head">
         <h3>Longer answers</h3>
-        <a class="link" href="/case-studies/">All case studies</a>
+        <a class="link" href="/blog/">All articles</a>
       </div>
       <ul>
-        {studies.map((s) => <li><a href={`/case-studies/${s.id}/`}>{s.data.title}</a></li>)}
+        {studies.map((s) => <li><a href={`/blog/${s.id}/`}>{s.data.title}</a></li>)}
       </ul>
     </div>
   )}

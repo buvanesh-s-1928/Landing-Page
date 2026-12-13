@@ -3,6 +3,7 @@ title: Why is a circle in my DXF made of tiny line segments, and how do I fix it
 description: Auto-tracing follows the edge of the ink, so a round hole can come out as dozens of short straight lines. Replace each one with a real circle before you cut or dimension the part.
 date: 2026-12-01
 order: 5
+category: Fix
 draft: false
 ---
 
@@ -46,4 +47,4 @@ AutoCAD's [OVERKILL command](https://help.autodesk.com/cloudhelp/2020/ENU/AutoCA
 
 ## About us
 
-ZAiFi CAD is our tool for turning scanned 2D drawings into CAD files, with a [free preview in the browser](https://cad.zai-fi.com/). Whatever tool you use, ours included, click the holes and check them.
+ZAiFi CAD is our tool for turning scanned 2D drawings into CAD files, with a [free preview in the browser](https://sketch2cad-web.onrender.com/). Whatever tool you use, ours included, click the holes and check them.

@@ -1,0 +1,138 @@
+---
+/** One small technical drawing per article, in the page's layer colours. Strokes with pathLength draw themselves in (blog.css). */
+interface Props { id: string }
+const { id } = Astro.props;
+
+type Pt = [number, number];
+const f = (n: number) => Math.round(n * 10) / 10;
+const at = (cx: number, cy: number, r: number, deg: number): Pt => [f(cx + r * Math.cos((deg * Math.PI) / 180)), f(cy + r * Math.sin((deg * Math.PI) / 180))];
+const path = (pts: Pt[], close = false) => 'M' + pts.map((p) => p.join(' ')).join('L') + (close ? 'Z' : '');
+const ring = (cx: number, cy: number, r: number, n: number) => Array.from({ length: n }, (_, i) => at(cx, cy, r, (i * 360) / n));
+// same scatter on every build
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const cross = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}H${cx + r}M${cx} ${cy - r}V${cy + r}`;
+const dim = (x1: number, x2: number, y: number) =>
+  `M${x1} ${y - 6}V${y + 6}M${x2} ${y - 6}V${y + 6}M${x1} ${y}H${x2}M${x1 + 8} ${y - 3}L${x1} ${y}L${x1 + 8} ${y + 3}M${x2 - 8} ${y - 3}L${x2} ${y}L${x2 - 8} ${y + 3}`;
+
+const seg48 = ring(82, 96, 56, 48);
+const lineDots = Array.from({ length: 22 }, (_, i) => {
+  const t = i / 21, y = 172 - t * 144, x = 142 + t * 34, off = (rnd() - 0.5) * 22;
+  return { x: f(x + off), y: f(y + off * 0.24), fx: f(x), fy: f(y) };
+});
+const arcDots = Array.from({ length: 17 }, (_, i) => at(150, 140, 86 + (rnd() - 0.5) * 9, 196 + i * 9));
+const specks = Array.from({ length: 90 }, () => ({ x: f(34 + rnd() * 122), y: f(36 + rnd() * 128), r: f(0.6 + rnd() * 1.8) }));
+const coarse = [180, 210, 240, 270, 300, 330, 360].map((a) => at(82, 112, 58, a));
+---
+
+<svg class="fig" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+  {id === 'why-a-traced-circle-comes-back-in-48-pieces' ? (
+    <g>
+      <path class="ink" pathLength="1" d={path(seg48, true)} />
+      {seg48.map(([x, y]) => <circle class="dot dot--blue pop" cx={x} cy={y} r="1.7" />)}
+      <path class="red" pathLength="1" d={cross(238, 96, 70)} />
+      <circle class="ink" pathLength="1" cx="238" cy="96" r="56" />
+      <text x="82" y="182">48 LINES</text><text x="238" y="182">1 CIRCLE</text>
+    </g>
+  ) : id === 'fix-dxf-circles-made-of-line-segments' ? (
+    <g>
+      <path class="ink" pathLength="1" d={path(coarse)} />
+      {coarse.map(([x, y]) => <rect class="grip pop" x={x - 3} y={y - 3} width="6" height="6" />)}
+      <path class="grn" pathLength="1" d="M146 92H174M168 87L174 92L168 97" />
+      <path class="ink" pathLength="1" d="M180 112A58 58 0 0 1 296 112" />
+      {[[180, 112], [238, 54], [296, 112]].map(([x, y]) => <rect class="grip pop" x={x - 3} y={y - 3} width="6" height="6" />)}
+      <path class="red" pathLength="1" d={cross(238, 112, 14)} />
+      <text x="82" y="148">SEGMENTS</text><text x="238" y="148">ONE ARC</text>
+    </g>
+  ) : id === 'how-we-fit-straight-lines' ? (
+    <g>
+      {lineDots.map((d) => <path class="grn" pathLength="1" d={`M${d.x} ${d.y}L${d.fx} ${d.fy}`} />)}
+      {lineDots.map((d) => <circle class="dot pop" cx={d.x} cy={d.y} r="2.8" />)}
+      <path class="red red--bold" pathLength="1" d="M139 185L179 15" />
+      <text x="232" y="104">SHORTEST DISTANCE</text><text x="88" y="104">ANY ANGLE</text>
+    </g>
+  ) : id === 'how-we-fit-circles-without-guessing' ? (
+    <g>
+      {arcDots.map(([x, y]) => <circle class="dot pop" cx={x} cy={y} r="2.8" />)}
+      <path class="ink" pathLength="1" d={`M${at(150, 140, 86, 192).join(' ')}A86 86 0 0 1 ${at(150, 140, 86, 348).join(' ')}`} />
+      <path class="red" pathLength="1" d={cross(150, 140, 30)} />
+      <path class="grn" pathLength="1" d={`M150 140L${at(150, 140, 86, 312).join(' ')}`} />
+      <text x="204" y="120">R 86.0</text><text x="150" y="190">PRATT FIT</text>
+    </g>
+  ) : id === 'cleaning-a-sheet-in-under-three-seconds' ? (
+    <g>
+      <path class="thin" pathLength="1" d="M26 26H294V174H26Z" />
+      {specks.map((s) => <circle class="dot dot--speck pop" cx={s.x} cy={s.y} r={s.r} />)}
+      <circle class="stain pop" cx="84" cy="96" r="34" />
+      <path class="ink" pathLength="1" d="M188 140V74H208V60H256V74H276V140Z" />
+      <circle class="ink" pathLength="1" cx="232" cy="108" r="17" />
+      <path class="red" pathLength="1" d={cross(232, 108, 26)} />
+      <path class="red red--bold scan" d="M168 18V182" />
+      <text x="232" y="164">UNDER 3 s</text>
+    </g>
+  ) : id === 'check-converted-cad-drawing-accuracy' ? (
+    <g>
+      <path class="ink" pathLength="1" d="M50 130V60H112V84H208V60H270V130Z" />
+      <circle class="ink" pathLength="1" cx="81" cy="100" r="13" /><circle class="ink" pathLength="1" cx="239" cy="100" r="13" />
+      <path class="red" pathLength="1" d={cross(81, 100, 20) + cross(239, 100, 20)} />
+      <path class="grn" pathLength="1" d={dim(81, 239, 154) + 'M81 122V162M239 122V162'} />
+      <text x="160" y="147">158.00</text>
+      <circle class="grn" pathLength="1" cx="160" cy="40" r="18" /><path class="grn grn--bold" pathLength="1" d="M151 40L158 47L171 33" />
+    </g>
+  ) : id === 'convert-paper-blueprint-to-dxf' ? (
+    <g>
+      <path class="ink" pathLength="1" d="M30 34H112L134 56V166H30ZM112 34V56H134" />
+      <path class="thin" pathLength="1" d="M46 120H116V140H46ZM60 120V84H100V120M46 72H98" />
+      <circle class="thin" pathLength="1" cx="80" cy="100" r="11" />
+      <path class="red" pathLength="1" d="M150 100H178M171 94L178 100L171 106" />
+      <path class="ink" pathLength="1" d="M196 34H268L290 56V166H196ZM268 34V56H290" />
+      <path class="blu" d="M210 96H276" /><path class="red" pathLength="1" d={cross(243, 120, 24)} />
+      <circle class="ink" pathLength="1" cx="243" cy="120" r="15" />
+      <text x="243" y="82">DXF</text><text x="82" y="186">PAPER</text><text x="243" y="186">CAD FILE</text>
+    </g>
+  ) : id === 'convert-torn-or-stained-drawing-to-cad' ? (
+    <g>
+      <path class="ink" pathLength="1" d="M28 30H136L124 52L141 70L126 93L139 112L122 138L134 168H28Z" />
+      <circle class="stain pop" cx="66" cy="120" r="30" /><circle class="stain pop" cx="72" cy="126" r="26" />
+      <circle class="thin" pathLength="1" cx="82" cy="94" r="30" /><circle class="thin" pathLength="1" cx="82" cy="94" r="12" />
+      <path class="red" pathLength="1" d="M156 100H184M177 94L184 100L177 106" />
+      <path class="ink" pathLength="1" d="M198 30H292V168H198Z" />
+      <circle class="ink" pathLength="1" cx="245" cy="94" r="30" /><circle class="ink" pathLength="1" cx="245" cy="94" r="12" />
+      <path class="red" pathLength="1" d={cross(245, 94, 40)} />
+      <text x="82" y="188">TORN, STAINED</text><text x="245" y="188">REBUILT</text>
+    </g>
+  ) : id === 'cost-to-convert-paper-drawings-to-cad' ? (
+    <g>
+      <path class="ink" pathLength="1" d="M40 24V164H290" />
+      <path class="thin" pathLength="1" d="M70 164V44H134V164M70 76L102 44M70 108L134 44M70 140L134 76M78 164L134 108M110 164L134 140" />
+      <path class="grn grn--bold" pathLength="1" d="M188 164V138H252V164" />
+      <path class="red" pathLength="1" d="M140 44H220V130M214 122L220 130L226 122" />
+      <text x="102" y="184">REDRAWN BY HAND</text><text x="220" y="184">REBUILT</text>
+    </g>
+  ) : id === 'digitize-confidential-drawings-offline' ? (
+    <g>
+      <path class="blu" d="M20 30H214V172H20Z" />
+      <path class="ink" pathLength="1" d="M44 150V92L76 108V92L108 108V66H190V150Z" />
+      <path class="thin" pathLength="1" d="M130 88H170V136H130ZM138 100H162M138 112H162M138 124H154" />
+      <path class="ink" pathLength="1" d="M246 108C232 108 232 88 247 88C248 70 278 68 281 86C298 84 302 108 286 108Z" />
+      <path class="red red--bold" pathLength="1" d="M248 68L286 126M286 68L248 126" />
+      <text x="117" y="190">INSIDE YOUR NETWORK</text><text x="266" y="144">NO CLOUD</text>
+    </g>
+  ) : id === 'prepare-scanned-drawing-for-laser-or-cnc' ? (
+    <g>
+      <path class="ink" pathLength="1" d="M70 52H214C250 52 272 74 272 104S250 156 214 156H70C56 156 48 148 48 134V74C48 60 56 52 70 52Z" />
+      <circle class="ink" pathLength="1" cx="92" cy="104" r="17" /><circle class="ink" pathLength="1" cx="216" cy="104" r="28" />
+      <path class="red" pathLength="1" d={cross(92, 104, 26) + cross(216, 104, 38)} />
+      <circle class="spark pop" cx="152" cy="52" r="5" />
+      <path class="red red--bold" pathLength="1" d="M152 14V46M142 24L152 14L162 24" />
+      <text x="160" y="184">ONE CLOSED LOOP</text>
+    </g>
+  ) : (
+    <g>
+      <path class="ink" pathLength="1" d="M50 160H270M90 160V104A70 70 0 0 1 230 104V160" />
+      <circle class="ink" pathLength="1" cx="160" cy="104" r="34" />
+      <path class="red" pathLength="1" d={cross(160, 104, 52)} />
+      <path class="grn" pathLength="1" d={dim(90, 230, 180)} />
+    </g>
+  )}
+</svg>

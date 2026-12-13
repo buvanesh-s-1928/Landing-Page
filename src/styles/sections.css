@@ -42,6 +42,14 @@
 }
 .nav__links a:hover { color: var(--ink); background: rgba(17, 20, 22, 0.05); }
 .nav__links a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--red); border-radius: 0; }
+.nav__links a { white-space: nowrap; }
+/* the Blog link made eight; tighten between the phone menu and a wide screen */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .nav__bar { gap: 12px; }
+  .nav__links ul { gap: 0; }
+  .nav__links a { padding-inline: 7px; font-size: 0.8125rem; }
+  .nav__pilot { display: none; }
+}
 .nav__actions { display: flex; align-items: center; gap: 14px; }
 .nav__pilot { font-size: 0.875rem; font-weight: 600; color: var(--ink); text-decoration: none; }
 .nav__pilot:hover { text-decoration: underline; text-underline-offset: 0.25em; }

@@ -1,8 +1,21 @@
 ---
-import Accordion from './react/Accordion';
-import { NOTES } from '../content';
+/** The blog on the home page: one featured sheet and a drawing register of the next few. */
 import Ambient from './Ambient.astro';
 import SectionCut from './SectionCut.astro';
+import Fig from './Fig.astro';
+import PostSheet from './PostSheet.astro';
+import { listCaseStudies, featuredFirst, readingMinutes, LAYER } from '../lib/caseStudies';
+import '../styles/blog.css';
+
+const all = featuredFirst(await listCaseStudies());
+const [lead, ...rest] = all;
+const picks = [
+  'how-we-fit-straight-lines',
+  'how-we-fit-circles-without-guessing',
+  'cleaning-a-sheet-in-under-three-seconds',
+  'convert-paper-blueprint-to-dxf',
+  'cost-to-convert-paper-drawings-to-cad',
+].map((id) => rest.find((s) => s.id === id)).filter((s) => s !== undefined);
 ---
 
 <section class="section section--rule" id="notes" aria-labelledby="notes-h">
@@ -10,9 +23,29 @@ import SectionCut from './SectionCut.astro';
   <Ambient variant="tls" />
   <div class="container">
     <div class="section-head" data-chap="Notes">
-      <h2 id="notes-h" class="t-h2" data-reveal>Engineering notes.</h2>
-      <p class="t-lead">Short, plain explanations of the math, from the people building it.</p>
+      <h2 id="notes-h" class="t-h2" data-reveal>From the blog.</h2>
+      <p class="t-lead">Short, plain answers on turning paper drawings into CAD files, from the people building it.</p>
     </div>
-    <Accordion client:visible variant="notes" items={NOTES.map((n) => ({ title: n.title, summary: n.summary, body: n.body }))} />
+    <div class="blogsec">
+      {lead && <PostSheet study={lead} no={1} />}
+      <div>
+        <ul class="register">
+          {picks.map((s) => (
+            <li class="draw">
+              <a href={`/blog/${s.id}/`} style={`--layer: var(${LAYER[s.data.category]})`}>
+                <Fig id={s.id} />
+                <span><span class="layer">{s.data.category} · {readingMinutes(s.body)} min</span><strong>{s.data.title}</strong></span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn--ghost blogsec__all" href="/blog/">All {all.length} articles</a>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/blog';
+</script>

@@ -10,7 +10,7 @@ export const SITE = {
   url: 'https://zaifi.example',
 
   /** The CAD app. Every "Upload a drawing" action on the site goes here. */
-  appUrl: 'https://cad.zai-fi.com/',
+  appUrl: 'https://sketch2cad-web.onrender.com/',
 
   /** TODO: inbox for pilot and early-access requests. */
   contactEmail: 'pilots@zaifi.example',

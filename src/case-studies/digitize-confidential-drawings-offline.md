@@ -3,6 +3,7 @@ title: How can I digitize confidential drawings without uploading them to the cl
 description: Keep every step on machines you control. Scan locally, then redraw or convert with software that still works with the network unplugged.
 date: 2026-12-01
 order: 4
+category: How-to
 draft: false
 ---
 
@@ -43,7 +44,7 @@ Ask for the answers in writing.
 
 ## Where ZAiFi CAD fits
 
-- The [free preview](https://cad.zai-fi.com/) runs on our servers. **Do not upload confidential drawings to it.**
+- The [free preview](https://sketch2cad-web.onrender.com/) runs on our servers. **Do not upload confidential drawings to it.**
 - For private drawings we offer an offline edition that runs inside your factory network, with no internet connection. It is set up as a custom pilot. Test it the same way: unplugged.
 
 ## When this is not the right choice

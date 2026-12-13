@@ -3,6 +3,7 @@ title: How do I check that a converted CAD drawing is accurate?
 description: Compare it with the written sizes, not with how it looks. Check the units, the overall size and every hole, then confirm anything doubtful against the real part.
 date: 2026-12-01
 order: 7
+category: How-to
 draft: false
 ---
 
@@ -16,7 +17,7 @@ A converted drawing can look perfect and still be wrong. Measure it. The written
 2. **Units.** Millimeters or inches, as on the original.
 3. **Overall size.** Measure width and height. Check both directions: one can be right while the other is not.
 4. **Every hole.** Diameter, position, and the spacing between centers.
-5. **Real circles and arcs.** Click them. [Segmented circles](/case-studies/fix-dxf-circles-made-of-line-segments/) need fixing.
+5. **Real circles and arcs.** Click them. [Segmented circles](/blog/fix-dxf-circles-made-of-line-segments/) need fixing.
 6. **Dimension text against geometry.** A label can say 130 while the line beside it measures something else. Measure the line.
 7. **Missing and extra lines.** Put the scan underneath the drawing and compare area by area. Look for stains or lettering turned into lines.
 8. **Doubtful numbers.** Anything smudged, crossed out or marked "?" needs confirming.

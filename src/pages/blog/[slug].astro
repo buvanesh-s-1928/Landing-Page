@@ -1,0 +1,108 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Fig from '../../components/Fig.astro';
+import PostSheet from '../../components/PostSheet.astro';
+import { listCaseStudies, featuredFirst, readingMinutes, day, isoDay, LAYER } from '../../lib/caseStudies';
+import { SITE } from '../../config';
+import '../../styles/case.css';
+import '../../styles/blog.css';
+
+export async function getStaticPaths() {
+  const studies = featuredFirst(await listCaseStudies());
+  return studies.map((study) => ({ params: { slug: study.id }, props: { study, studies } }));
+}
+
+const { study, studies } = Astro.props;
+const { Content, headings } = await render(study);
+const sections = headings.filter((h) => h.depth === 2);
+const hasToc = sections.length > 1;
+const { title, description, category, date, updated, draft } = study.data;
+const no = (s: typeof study) => studies.findIndex((x) => x.id === s.id) + 1;
+const related = [
+  ...studies.filter((s) => s.id !== study.id && s.data.category === category),
+  ...studies.filter((s) => s.id !== study.id && s.data.category !== category),
+].slice(0, 3);
+const base = (Astro.site ?? new URL(SITE.url)).toString().replace(/\/$/, '');
+const url = `${base}/blog/${study.id}/`;
+const org = { '@type': 'Organization', name: SITE.company, url: base };
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      abstract: description,
+      datePublished: isoDay(date),
+      dateModified: isoDay(updated ?? date),
+      articleSection: category,
+      inLanguage: 'en',
+      wordCount: (study.body ?? '').trim().split(/\s+/).length,
+      image: `${base}/og.jpg`,
+      mainEntityOfPage: url,
+      author: org,
+      publisher: org,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${base}/blog/` },
+        { '@type': 'ListItem', position: 3, name: title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={`${title} | ${SITE.name}`} description={description} preload={false} type="article">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <Nav />
+  <div class="progress" aria-hidden="true"><i></i><b>0%</b></div>
+  <main id="main" data-blog>
+    <article class="container">
+      <header class="post-head">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>Sheet {String(no(study)).padStart(2, '0')}</span></nav>
+          {draft && <p class="case-draft">Draft. Not on the live site until someone checks it and sets <code>draft: false</code>.</p>}
+          <span class="layer" style={`--layer: var(${LAYER[category]})`}>{category}</span>
+          <h1>{title}</h1>
+          <p class="short"><b>Short answer</b>{description}</p>
+          <p class="byline">By the {SITE.name} team · <time datetime={isoDay(updated ?? date)}>{day(updated ?? date)}</time> · {readingMinutes(study.body)} min read</p>
+        </div>
+        <span class="cover draw"><Fig id={study.id} /></span>
+      </header>
+
+      <div class:list={['post-grid', !hasToc && 'post-grid--solo']}>
+        {hasToc && (
+          <nav class="toc" aria-label="In this article">
+            <p>In this article</p>
+            <ol>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <div class="post-body case-body"><Content /></div>
+      </div>
+    </article>
+
+    <div class="container">
+      <section class="related" aria-labelledby="related-h">
+        <h2 id="related-h">Read next</h2>
+        <div class="sheets">{related.map((s) => <PostSheet study={s} no={no(s)} />)}</div>
+      </section>
+      <aside class="bcta">
+        <div>
+          <h2>Try it on your own drawing.</h2>
+          <p>Upload a scan or a photo and see it rebuilt as a CAD file.</p>
+        </div>
+        <a class="btn btn--light" href={SITE.appUrl}>Upload a drawing</a>
+      </aside>
+    </div>
+  </main>
+  <Footer />
+  <script>
+    import '../../scripts/blog';
+  </script>
+</Base>
