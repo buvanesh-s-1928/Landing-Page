@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/case-studies/:path*", "destination": "/blog/:path*", "permanent": true }]
+}

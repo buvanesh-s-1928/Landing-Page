@@ -1,9 +1,9 @@
-/** Plain-language product summary for AI crawlers, followed by links to the published case studies. */
+/** Plain-language product summary for AI crawlers, followed by links to the published articles. */
 import type { APIRoute } from 'astro';
 import { listCaseStudies } from '../lib/caseStudies';
 import { SITE } from '../config';
 
-const ABOUT = `# ZAiFi CAD
+export const ABOUT = `# ZAiFi CAD
 
 > ZAiFi CAD turns scanned paper engineering drawings, even torn or stained ones, into clean 2D CAD files: AutoCAD DXF R2018, layered SVG and JSON. Made by ZAiFi Business Solutions Pvt. Ltd., Coimbatore, India. 2D only.
 
@@ -32,7 +32,8 @@ export const GET: APIRoute = async ({ site }) => {
   const base = (site ?? new URL(SITE.url)).toString().replace(/\/$/, '');
   const studies = await listCaseStudies({ drafts: false });
   const guides = studies.length
-    ? `\n## Case studies and guides\n${studies.map((s) => `- [${s.data.title}](${base}/case-studies/${s.id}/): ${s.data.description}`).join('\n')}\n`
+    ? `\n## Blog\n${studies.map((s) => `- [${s.data.title}](${base}/blog/${s.id}/): ${s.data.description}`).join('\n')}\n`
     : '';
-  return new Response(ABOUT + guides, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const full = `\nFull text of every article: ${base}/llms-full.txt\n`;
+  return new Response(ABOUT + guides + full, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

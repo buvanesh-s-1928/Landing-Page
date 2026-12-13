@@ -1,21 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import Problem from '../components/Problem.astro';
-import Proof from '../components/Proof.astro';
-import Arcs from '../components/Arcs.astro';
-import Outputs from '../components/Outputs.astro';
-import Airgap from '../components/Airgap.astro';
-import Pricing from '../components/Pricing.astro';
-import Faq from '../components/Faq.astro';
-import Notes from '../components/Notes.astro';
-import Try from '../components/Try.astro';
-import Footer from '../components/Footer.astro';
-import TitleCard from '../components/TitleCard.astro';
-import StickyCta from '../components/react/StickyCta';
-import { FAQ, META } from '../content';
-import { SITE } from '../config';
+import Drawing from '../components/Drawing.astro';
+import PostCard from '../components/PostCard.astro';
+import { FAQ, MATRIX, META, PLANS, STEPS } from '../content';
+import { SITE, mailto } from '../config';
+import { listCaseStudies } from '../lib/caseStudies';
+
+const studies = await listCaseStudies();
+const featured = ['convert-paper-blueprint-to-dxf', 'cost-to-convert-paper-drawings-to-cad', 'fix-dxf-circles-made-of-line-segments']
+  .map((id) => studies.find((s) => s.id === id))
+  .filter((s) => s !== undefined);
+
+/* illustration of a traced hole: 48 short pieces that wander off the true circle */
+const traced = Array.from({ length: 48 }, (_, i) => {
+  const a = (i / 48) * Math.PI * 2;
+  const r = 120 + (((i * 37) % 11) - 5) * 1.5;
+  return [+(180 + r * Math.cos(a)).toFixed(1), +(170 + r * Math.sin(a)).toFixed(1)];
+});
 
 const base = (Astro.site ?? new URL(SITE.url)).toString().replace(/\/$/, '');
 const ld = {
@@ -26,9 +28,11 @@ const ld = {
       '@id': `${base}/#org`,
       name: SITE.company,
       url: base,
+      logo: `${base}/apple-touch-icon.png`,
       brand: { '@type': 'Brand', name: SITE.name },
       address: { '@type': 'PostalAddress', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
     },
+    { '@type': 'WebSite', '@id': `${base}/#site`, url: base, name: SITE.name, publisher: { '@id': `${base}/#org` } },
     {
       '@type': 'SoftwareApplication',
       '@id': `${base}/#app`,
@@ -45,38 +49,204 @@ const ld = {
         'Outputs AutoCAD DXF R2018, layered SVG and JSON',
         'Can run offline inside a factory network (Docker, 0 outbound sockets)',
       ],
-      offers: [
-        { '@type': 'Offer', name: 'Free browser preview', price: '0', priceCurrency: 'USD' },
-      ],
+      offers: [{ '@type': 'Offer', name: 'Free browser preview', price: '0', priceCurrency: 'USD' }],
     },
     {
-      '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      '@type': 'HowTo',
+      name: 'How to turn a paper drawing into a DXF file',
+      step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
     },
+    { '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   ],
 };
 ---
 
-<Base title={META.title} description={META.description}>
+<Base title={META.title} description={META.description} preload>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
-  <Nav />
   <main id="main">
     <Hero />
-    <Proof />
-    <Problem />
-    <Arcs />
-    <Outputs />
-    <Airgap />
-    <Pricing />
-    <Faq />
-    <Notes />
-    <Try />
+
+    <div class="proof">
+      <ul class="wrap">
+        <li><b>&lt; 3.0 s</b><span>to clean a stained scan</span></li>
+        <li><b>DXF R2018</b><span>plus layered SVG and JSON</span></li>
+        <li><b>{SITE.maxUploadMB} MB</b><span>free preview, no sign-up</span></li>
+        <li><b>0</b><span>outbound connections in the offline edition</span></li>
+      </ul>
+    </div>
+
+    <section class="wrap sec" id="how" aria-labelledby="how-h">
+      <div class="head">
+        <h2 class="h2" id="how-h">How a paper drawing becomes a DXF file</h2>
+        <p class="lead">Four steps, and you check the result before you use it.</p>
+      </div>
+      <ol class="grid grid--4">
+        {STEPS.map((s, i) => (
+          <li class="card">
+            <div class="card__art" aria-hidden="true">
+              {i === 0 && <img src="/bh-001/scan-aligned.webp" alt="" loading="lazy" width="129" height="190" />}
+              {i === 1 && <Drawing views={['front', 'top']} layers={['object', 'thin']} viewBox="30 130 730 925" />}
+              {i === 2 && <Drawing views={['front', 'top']} viewBox="30 130 730 925" />}
+              {i === 3 && ['dxf', 'svg', 'json'].map((e) => <code>bearing-housing.{e}</code>)}
+            </div>
+            <div class="card__body">
+              <h3 class="h3">{i + 1}. {s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="sec sec--dark" id="arcs" aria-labelledby="arcs-h">
+      <div class="wrap circles">
+        <div class="circles__copy">
+          <h2 class="h2" id="arcs-h">A circle should be one circle, not 48 pieces.</h2>
+          <p class="lead">Tracing tools follow pixel edges, so one hole becomes dozens of short lines that you clean up by hand. ZAiFi CAD fits the circle to your ink and writes a circle.</p>
+          <a class="btn btn--light" href="/blog/how-we-fit-circles-without-guessing/">Read how circle fitting works</a>
+        </div>
+        <div class="circles__figs">
+          <figure>
+            <svg viewBox="0 0 360 340" role="img" aria-label="A traced hole: 48 short straight lines that wobble around the circle.">
+              <path d={`M${traced.map((p) => p.join(' ')).join('L')}Z`} stroke="#fff" stroke-width="2" />
+              {traced.map(([x, y]) => <rect x={x - 3} y={y - 3} width="6" height="6" stroke="#c9c7bf" />)}
+            </svg>
+            <figcaption><span class="mono">TRACED (ILLUSTRATION)</span><b>48 short lines</b></figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 360 340" role="img" aria-label="The same hole as one true circle with its centre lines.">
+              <circle cx="180" cy="170" r="120" stroke="#fff" stroke-width="3" />
+              <path d="M36 170H324M180 26V314" stroke="#ff4f00" stroke-width="1.5" stroke-dasharray="18 4 4 4" />
+            </svg>
+            <figcaption><span class="mono">ZAIFI CAD</span><b>1 circle</b></figcaption>
+          </figure>
+          <label class="zoom mono">
+            ZOOM <input type="range" id="zoom" min="100" max="400" step="10" value="100" />
+            <output id="zoom-out">100%</output>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap sec" id="compare" aria-labelledby="compare-h">
+      <div class="head"><h2 class="h2" id="compare-h">Redraw by hand, trace, or convert?</h2></div>
+      <div class="tablebox" tabindex="0" role="region" aria-labelledby="compare-h">
+        <table>
+          <thead>
+            <tr><td></td>{MATRIX.columns.map((c, i) => <th scope="col" class={i === 3 ? 'is-us' : undefined}>{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {MATRIX.rows.map((r) => (
+              <tr><th scope="row">{r.label}</th>{r.cells.map((c, i) => <td class={i === 3 ? 'is-us' : undefined}>{c}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="calc">
+        <div>
+          <label for="calc-n"><span>Old drawings you have</span><output id="calc-count">500</output></label>
+          <input type="range" id="calc-n" min="0" max="1000" value="566" />
+        </div>
+        <p class="calc__out">
+          <span class="small">Cost to redraw them by hand</span>
+          <b id="calc-cost">$75,000</b>
+          <span class="small">Based on about $150 and 48 hours per drawing.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap sec sec--tight" id="outputs" aria-labelledby="outputs-h">
+      <div class="outputs">
+        <div class="outputs__head">
+          <h2 class="h2" id="outputs-h">DXF, SVG and JSON, sorted into layers</h2>
+          <p class="small">2D only. Check every line and size before you cut a part.</p>
+        </div>
+        <div class="card"><b>.dxf</b><p>AutoCAD R2018 drawing for CAD, laser and CNC work.</p></div>
+        <div class="card"><b>.svg</b><p>Each kind of line on its own colour layer.</p></div>
+        <div class="card"><b>.json</b><p>Every line, arc and circle as data.</p></div>
+      </div>
+    </section>
+
+    <section class="sec sec--dark" id="air-gapped" aria-labelledby="air-h">
+      <div class="wrap offline">
+        <div class="offline__copy">
+          <h2 class="h2" id="air-h">Your drawings never leave the plant.</h2>
+          <p class="lead">We can install ZAiFi CAD on your own server, inside your factory network. It works with no internet, and your drawings are never used to train a model.</p>
+          <a class="btn btn--light" href={mailto('Offline plant pilot')}>Book an offline pilot</a>
+        </div>
+        <div class="lan">
+          <div class="lan__box">
+            <p class="mono">YOUR FACTORY NETWORK</p>
+            <div class="lan__row"><span>Scanner</span><i aria-hidden="true">→</i><span class="is-us">ZAiFi CAD server</span><i aria-hidden="true">→</i><span>CAD and CNC PCs</span></div>
+          </div>
+          <p class="lan__none"><b aria-hidden="true">✕</b>No link to the internet</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap sec" id="pricing" aria-labelledby="pricing-h">
+      <div class="head"><h2 class="h2" id="pricing-h">Start with one drawing.</h2></div>
+      <div class="grid grid--3">
+        {PLANS.map((p) => (
+          <div class={`card plan${p.kind === 'primary' ? ' plan--main' : ''}`}>
+            <h3 class="h3">{p.name}</h3>
+            <span class="small">{p.for}</span>
+            <span class="plan__price">{p.price}</span>
+            <p>{p.includes}</p>
+            <a class={`btn${p.kind === 'primary' ? '' : ' btn--alt'}`} href={p.href ?? mailto(p.subject ?? p.name)}>{p.cta}</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap sec sec--tight" id="blog" aria-labelledby="blog-h">
+      <div class="head">
+        <h2 class="h2" id="blog-h">Straight answers about old drawings</h2>
+        <a class="more" href="/blog/">All articles →</a>
+      </div>
+      <div class="grid grid--3">{featured.map((s, i) => <PostCard study={s} art={i} />)}</div>
+    </section>
+
+    <section class="wrap sec sec--tight faq" id="faq" aria-labelledby="faq-h">
+      <h2 class="h2" id="faq-h">Common questions.</h2>
+      <div>
+        {FAQ.map((f) => (
+          <div class="qa"><h3 class="h3">{f.q}</h3><p>{f.a}</p></div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec cta" aria-labelledby="cta-h">
+      <div class="wrap">
+        <h2 class="h1" id="cta-h">Bring your worst drawing.</h2>
+        <p class="lead">Torn, stained or folded. See what comes back before you pay anything.</p>
+        <a class="btn" href={SITE.appUrl}>Upload a drawing</a>
+      </div>
+    </section>
   </main>
-  <Footer />
-  <TitleCard />
-  <StickyCta client:idle />
+
   <script>
-    import '../scripts/motion';
-    import '../scripts/ambient';
+    /* zoom both holes together, towards a point on the circle */
+    const zoom = document.querySelector<HTMLInputElement>('#zoom');
+    const figs = [...document.querySelectorAll('.circles figure svg')];
+    zoom?.addEventListener('input', () => {
+      const z = Number(zoom.value) / 100;
+      const k = (1 - 1 / z) / 0.75;
+      const cx = 180 + (265 - 180) * k;
+      const cy = 170 + (85 - 170) * k;
+      figs.forEach((s) => s.setAttribute('viewBox', `${cx - 180 / z} ${cy - 170 / z} ${360 / z} ${340 / z}`));
+      document.querySelector('#zoom-out')!.textContent = `${zoom.value}%`;
+    });
+
+    /* cost of redrawing an archive by hand, on a log scale from 10 to 10,000 sheets */
+    const n = document.querySelector<HTMLInputElement>('#calc-n');
+    n?.addEventListener('input', () => {
+      const raw = 10 * Math.pow(1000, Number(n.value) / 1000);
+      const step = raw < 100 ? 5 : raw < 1000 ? 25 : raw < 5000 ? 100 : 250;
+      const count = Math.max(10, Math.min(10000, Math.round(raw / step) * step));
+      document.querySelector('#calc-count')!.textContent = count.toLocaleString('en-US');
+      document.querySelector('#calc-cost')!.textContent = `$${(count * 150).toLocaleString('en-US')}`;
+      n.setAttribute('aria-valuetext', `${count.toLocaleString('en-US')} drawings`);
+    });
   </script>
 </Base>

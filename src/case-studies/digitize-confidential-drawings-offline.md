@@ -3,6 +3,7 @@ title: How can I digitize confidential drawings without uploading them to the cl
 description: Keep every step on machines you control. Scan locally, then redraw or convert with software that still works with the network unplugged.
 date: 2026-12-01
 order: 4
+category: How-to
 draft: false
 ---
 

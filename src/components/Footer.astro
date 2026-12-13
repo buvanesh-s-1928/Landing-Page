@@ -3,59 +3,55 @@ import Logo from './Logo.astro';
 import { SITE, mailto } from '../config';
 import { listCaseStudies } from '../lib/caseStudies';
 
-const index = [
-  { href: '#top', label: 'How it works' },
-  { href: '#proof', label: 'Before & after' },
-  { href: '#arcs', label: 'True circles' },
-  { href: '#outputs', label: 'Your files' },
-  { href: '#air-gapped', label: 'Offline' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#notes', label: 'Notes' },
-  // appears once a study is published (drafts show it while developing)
-  ...((await listCaseStudies()).length ? [{ href: '/case-studies/', label: 'Case studies' }] : []),
-];
-const year = new Date().getFullYear();
+const published = new Set((await listCaseStudies()).map((s) => s.id));
+const guides = [
+  ['convert-paper-blueprint-to-dxf', 'Blueprint to DXF'],
+  ['prepare-scanned-drawing-for-laser-or-cnc', 'Scans for laser and CNC'],
+  ['cost-to-convert-paper-drawings-to-cad', 'What conversion costs'],
+  ['check-converted-cad-drawing-accuracy', 'Check CAD accuracy'],
+].filter(([id]) => published.has(id));
 ---
 
-<footer class="foot" aria-labelledby="foot-brand">
-  <div class="container">
-    <div class="tb">
-      <div class="tb__cell tb__brand">
-        <a class="brand brand--lg" href="#top" id="foot-brand">
-          <Logo />
-          <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
-        </a>
-        <p class="tb__tag">Old paper drawings, turned into clean CAD files.</p>
-        <a class="btn btn--primary btn--sm" href={SITE.appUrl}>Upload a drawing</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div class="foot__about">
+        <a class="brand" href="/"><Logo /><span>ZAiFi CAD</span></a>
+        <p>Paper drawings into 2D CAD files. Made by {SITE.company}, {SITE.city}.</p>
       </div>
-
-      <div class="tb__cell tb__index">
-        <span class="tb__k">Sheet index</span>
+      <nav aria-label="Product">
+        <h2>Product</h2>
         <ul>
-          {index.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="/#how">How it works</a></li>
+          <li><a href={SITE.appUrl}>Web app</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#air-gapped">Offline plant edition</a></li>
         </ul>
-      </div>
-
-      <div class="tb__cell"><span class="tb__k">Part name</span><span class="tb__v">ZAiFi CAD</span></div>
-      <div class="tb__cell"><span class="tb__k">Material</span><span class="tb__v">Rust</span></div>
-      <div class="tb__cell"><span class="tb__k">Scale</span><span class="tb__v">1:1</span></div>
-      <div class="tb__cell"><span class="tb__k">Output</span><span class="tb__v">DXF R2018, SVG, JSON</span></div>
-
-      <div class="tb__cell tb__wide">
-        <span class="tb__k">Drawn by</span>
-        <span class="tb__v">{SITE.company}</span>
-        <span class="tb__s">{SITE.city}</span>
-      </div>
-      <div class="tb__cell">
-        <span class="tb__k">Contact</span>
-        <a class="tb__v tb__link" href={mailto('Hello from the ZAiFi CAD site')}>{SITE.contactEmail}</a>
-        {SITE.linkedin && <a class="tb__s tb__link" href={SITE.linkedin} rel="noopener">LinkedIn</a>}
-      </div>
-      <div class="tb__cell"><span class="tb__k">Drg. no.</span><span class="tb__v">ZF-001</span></div>
-      <div class="tb__cell"><span class="tb__k">Rev.</span><span class="tb__v">A, {year}</span></div>
-      <div class="tb__cell"><span class="tb__k">Sheet</span><span class="tb__v">1 of 1</span></div>
+      </nav>
+      <nav aria-label="Guides">
+        <h2>Guides</h2>
+        <ul>
+          {guides.map(([id, label]) => <li><a href={`/blog/${id}/`}>{label}</a></li>)}
+          <li><a href="/blog/">All articles</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href={mailto('Hello from the ZAiFi CAD site')}>Contact</a></li>
+          <li><a href={mailto('ZAiFi CAD pilot')}>Book a pilot</a></li>
+          {SITE.linkedin && <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>}
+        </ul>
+      </nav>
+      <nav aria-label="Feeds">
+        <h2>For machines</h2>
+        <ul>
+          <li><a href="/rss.xml">RSS feed</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="foot__legal">© {year} {SITE.company}. 2D only: DXF, SVG and JSON files. AutoCAD, SolidWorks, Fusion and QCAD are trademarks of their respective owners.</p>
+    <p class="foot__legal mono">© {new Date().getFullYear()} {SITE.company} · 2D only: DXF, SVG and JSON. AutoCAD, SolidWorks, Fusion and QCAD are trademarks of their respective owners.</p>
   </div>
 </footer>

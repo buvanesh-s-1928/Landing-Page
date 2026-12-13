@@ -57,10 +57,11 @@ Anything not on this list needs a source you actually opened, linked in the text
 title: The question, as a buyer would ask it?
 description: The answer in one or two sentences.
 date: YYYY-MM-DD
+category: How-to   # or: Buying guide, Fix, Engineering note
 draft: true
 ---
 ```
 
-`npm run dev` shows drafts at http://localhost:4321/case-studies/ . To publish, a person checks the
+`npm run dev` shows drafts at http://localhost:4321/blog/ . To publish, a person checks the
 page and changes `draft: true` to `draft: false`; the next build adds it to the site, the sitemap and
 llms.txt.

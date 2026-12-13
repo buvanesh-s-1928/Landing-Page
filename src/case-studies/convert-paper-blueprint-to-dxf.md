@@ -3,6 +3,7 @@ title: How do I convert an old paper blueprint into a DXF file?
 description: Scan it flat, then redraw it by hand, auto-trace it, or use a conversion tool. Whichever you pick, check every size against the paper before you machine anything.
 date: 2026-12-01
 order: 1
+category: How-to
 draft: false
 ---
 
@@ -37,7 +38,7 @@ ZAiFi CAD is our tool for turning scanned 2D drawings into CAD files. There is a
 4. Look for any size that was smudged, crossed out or marked with a question mark, and confirm it.
 5. For laser or CNC work, make sure each outline is closed.
 
-The full list is in [how to check that a converted drawing is accurate](/case-studies/check-converted-cad-drawing-accuracy/).
+The full list is in [how to check that a converted drawing is accurate](/blog/check-converted-cad-drawing-accuracy/).
 
 ## An example: a bearing housing
 
@@ -61,5 +62,5 @@ The sheet holds a front view, a top view, a section view (A-A), notes and a titl
 ## When this is not the right choice
 
 - **You need a 3D model.** ZAiFi CAD is for 2D drawings.
-- **The drawing cannot leave your building.** The free preview runs on our servers. See [how to digitize confidential drawings](/case-studies/digitize-confidential-drawings-offline/).
+- **The drawing cannot leave your building.** The free preview runs on our servers. See [how to digitize confidential drawings](/blog/digitize-confidential-drawings-offline/).
 - **The sheet is too damaged to read.** If you cannot read a size, software should not be trusted to guess it. Measure the part.
