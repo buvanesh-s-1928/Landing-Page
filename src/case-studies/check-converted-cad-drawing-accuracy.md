@@ -3,6 +3,7 @@ title: How do I check that a converted CAD drawing is accurate?
 description: Compare it with the written sizes, not with how it looks. Check the units, the overall size and every hole, then confirm anything doubtful against the real part.
 date: 2026-12-01
 order: 7
+updated: 2026-12-13
 category: How-to
 draft: false
 ---
@@ -35,6 +36,31 @@ An old drawing may not match the part as it is made today. Changes are sometimes
 ## Keep a record
 
 Save the scan with the CAD file, and note who checked it, when, and what was confirmed or changed.
+
+## A ten-minute routine
+
+If time is short, do these five things in this order. They catch the most expensive mistakes first.
+
+1. Units: is a 100 mm side really 100 mm?
+2. Overall width and height.
+3. Number of holes, then their diameters.
+4. Distances between hole centers.
+5. Every size marked as doubtful.
+
+## Tools in your CAD program
+
+- **Measure distance** between two points, using snaps so you pick true ends and centers.
+- **List or properties** to see what an object really is.
+- **AUDIT** in AutoCAD to find errors in the file.
+- **Overlay the scan** on a locked layer under the drawing, scaled to the same size. Differences show at once.
+
+## Print it at full size
+
+Print the converted drawing at 1:1 and lay it over the original on a window or light table. Allow for the paper having stretched or shrunk, but large shifts, missing holes and mirrored views stand out clearly. If the part is small, lay the real part on the print.
+
+## Decide what "accurate" means first
+
+Ask what the drawing is for. A sketch for a quote needs less than a file that goes straight to a machine. Write down the tolerance you will accept, and check against that, not against a feeling that it looks right.
 
 ## What we can and cannot promise
 

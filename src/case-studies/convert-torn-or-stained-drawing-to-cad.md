@@ -3,6 +3,7 @@ title: Can a torn or coffee-stained drawing still be converted to CAD?
 description: Usually yes, if you can still read the lines and sizes. Stains can often be separated from ink, but nothing can bring back a number that is torn off or unreadable.
 date: 2026-12-01
 order: 2
+updated: 2026-12-13
 category: How-to
 draft: false
 ---
@@ -52,6 +53,31 @@ This is the pair shown on our home page: a torn, stained drawing of a bearing ho
 2. Go over every damaged area. Look for lines that vanished and marks that were turned into lines.
 3. Check every size that was stained, folded or marked as doubtful.
 4. Have a second person check anything safety depends on.
+
+## Before you scan: look after the sheet
+
+A damaged drawing may not survive much handling. Work on a clean, flat table with dry hands. Do not try to wash out a stain or iron a crease: you can lose the ink along with the damage. If the sheet is rare or valuable, ask someone who conserves paper before touching it.
+
+## Pencil, ink and blueprints behave differently
+
+**Ink** is usually the easiest, because it stays much darker than most stains.
+
+**Pencil** fades and smudges. Its shade can be close to a stain's, so expect more gaps and more checking.
+
+**Blueprints**, with white lines on a blue ground, are reversed. Scan in color. Many scanning and photo programs can invert the image so the lines become dark on light, which most conversion tools expect.
+
+**Diazo prints**, often with blue or purple lines, can fade badly in light. Scan them soon, and keep them out of the sun.
+
+## Filling the gaps
+
+When part of the drawing is missing, there are honest ways to rebuild it, and all of them need a person.
+
+- **Use symmetry** only if the drawing says the part is symmetrical, or you can see it on the real part.
+- **Use another view.** A size torn off the front view may still be readable on the top or section view.
+- **Use the parts list or an older copy.** A second print in another folder is common.
+- **Measure the part.** This is the most reliable source for anything you still make.
+
+Mark every rebuilt size in the drawing, for example with a note, so the next person knows it did not come from the original.
 
 ## When ZAiFi CAD is not the right choice
 

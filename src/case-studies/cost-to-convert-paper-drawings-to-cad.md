@@ -3,6 +3,7 @@ title: How much does it cost to convert paper engineering drawings to CAD?
 description: It depends mostly on the hours each sheet takes. We reckon about $150 and 48 hours per drawing for a manual redraw, but time one of your own sheets to get your real number.
 date: 2026-12-01
 order: 3
+updated: 2026-12-13
 category: Buying guide
 draft: false
 ---
@@ -42,6 +43,34 @@ These leave out overheads, software and checking. The hours are examples, not me
 Software changes where the time goes: less drawing, but you still check every sheet. Count that checking time when you compare.
 
 ZAiFi CAD has a [free preview](https://sketch2cad-web.onrender.com/) you can try on one sheet, with no sign-up. Shop & CAD Pro is in early access, and the offline edition for private drawings is set up as a custom pilot. For a rough comparison against manual redrawing, use the [calculator on our home page](/#proof).
+
+## Costs people forget
+
+The redrawing is the part everyone counts. These are often left out.
+
+| Hidden cost | Why it appears |
+| --- | --- |
+| Finding the sheets | Old drawings are rarely filed in one place |
+| Choosing the right revision | Two copies of one part may disagree |
+| Scanning | Large sheets need a large scanner or a scanning service |
+| Questions | Someone has to decide what a smudged number says |
+| Checking | A second person compares each drawing with its source |
+| Mistakes | A wrong size that reaches the machine costs material and time |
+
+The last one is why checking is worth paying for. Scrapping one batch can cost more than checking many drawings.
+
+## A worked way to compare
+
+Say you have 100 sheets. Do not estimate from the best one. Sort a sample of ten into easy, ordinary and bad, and time two of each, including the check. Multiply each average by the share of sheets like it, then by 100.
+
+Do the same with each method you are considering. You will get a range instead of one number, and the range is the honest answer.
+
+## Ways to spend less
+
+- Convert only what you will use.
+- Scan everything once, well, so nobody has to handle the paper again.
+- Settle layers, units and title block before starting, so no sheet is redone.
+- Have the person who knows the parts answer the doubtful numbers in one sitting.
 
 ## Do you need to convert everything?
 

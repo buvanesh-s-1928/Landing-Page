@@ -3,6 +3,7 @@ title: How do I convert an old paper blueprint into a DXF file?
 description: Scan it flat, then redraw it by hand, auto-trace it, or use a conversion tool. Whichever you pick, check every size against the paper before you machine anything.
 date: 2026-12-01
 order: 1
+updated: 2026-12-13
 category: How-to
 draft: false
 ---
@@ -58,6 +59,27 @@ This is the pair shown on our home page: a torn, coffee-stained drawing of a bea
 The sheet holds a front view, a top view, a section view (A-A), notes and a title block: part name, cast iron, scale 1:1, sizes in millimeters.
 
 **One thing to notice.** On the old sheet, many sizes have a question mark beside them, such as "100?", "R50?" and "Ø50?". Someone was not sure of them. The clean drawing shows those numbers without the question marks. A clean drawing can look more certain than its source was, so confirm each of those sizes against the real part, or with whoever owns the drawing, before using them.
+
+## Getting the size right
+
+A scan is measured in pixels. A part is measured in millimeters or inches. Something has to link the two, and if you skip it your drawing can be any size at all.
+
+If you know how the sheet was scanned, the sum is short. At 300 ppi, one pixel on the paper is 25.4 ÷ 300, or about 0.085 mm. If the sheet is drawn half size (1:2), one pixel stands for twice that on the part.
+
+In our preview you can type this figure in the scale box, in millimeters per pixel. If a file comes out with no scale, it is still in pixels. Fix it in your CAD program: in AutoCAD, use SCALE with the Reference option, pick a line, and type the size written on the drawing.
+
+A photo has no fixed ppi. Scale it from a written size, then check a second size at right angles to the first.
+
+## Which DXF, and which units?
+
+DXF is a drawing exchange format from Autodesk, and most 2D CAD and cutting programs read it. It has several versions. If someone else will open your file, ask which version they accept, and say which units you used. A file read as inches when it was drawn in millimeters comes out 25.4 times too big.
+
+## Common mistakes
+
+- **Scanning in pure black and white.** Faint lines vanish and stains turn into solid patches.
+- **Trusting how it looks.** A drawing can look neat and be wrong. Measure it.
+- **Converting the whole drawer first.** Test one sheet, then decide.
+- **Throwing away the paper.** Keep it until the CAD file has been checked and used.
 
 ## When this is not the right choice
 

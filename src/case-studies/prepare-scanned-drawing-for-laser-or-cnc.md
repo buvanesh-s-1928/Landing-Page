@@ -3,6 +3,7 @@ title: How do I get a scanned drawing ready for laser or CNC cutting?
 description: Turn it into a DXF with real lines, arcs and circles, keep only the lines to be cut, close every outline, and confirm the sizes. Cut one test part before a batch.
 date: 2026-12-01
 order: 6
+updated: 2026-12-13
 category: How-to
 draft: false
 ---
@@ -33,6 +34,32 @@ A machine cannot cut from a picture. You need a DXF where each outline is closed
 2. Measure the overall width and height.
 3. Count the holes and compare with the paper.
 4. Cut one part, ideally in cheap material, and measure it.
+
+## Laser and CNC ask for slightly different things
+
+| | Laser cutting | CNC milling or routing |
+| --- | --- | --- |
+| What matters most | Closed outlines and no doubled lines | Also depths, and the size of the cutter |
+| Inside corners | Nearly sharp | Rounded by at least the radius of the cutter |
+| Engraving | A separate layer | Usually a separate operation |
+
+A 2D DXF holds shapes, not depths. For milling, send the written depths with the file.
+
+## The width of the cut
+
+A beam or a cutter removes material as it goes. If it runs along the middle of your line, holes come out slightly big and outside edges slightly small. This width is called the kerf. Many shops correct for it themselves. If both of you correct it, the error doubles, so agree who does it.
+
+## Small things that spoil a part
+
+- **Tiny leftover segments** hidden at corners make the machine pause and can burn a mark.
+- **Text left on the cut layer** gets cut out of the part.
+- **A center mark inside a hole** becomes a small cross in your finished piece.
+- **Outlines that cross themselves** confuse the software about what is inside and what is outside.
+- **Wrong units** give a part 25.4 times too large or too small.
+
+## Keep a clean file for each part
+
+Save the full drawing with dimensions as your record. Then save a second file with only the cut lines for the shop. Name both with the part number and revision, so an old version is not cut by mistake.
 
 ## When ZAiFi CAD is not the right choice
 

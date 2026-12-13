@@ -3,6 +3,7 @@ title: How can I digitize confidential drawings without uploading them to the cl
 description: Keep every step on machines you control. Scan locally, then redraw or convert with software that still works with the network unplugged.
 date: 2026-12-01
 order: 4
+updated: 2026-12-13
 category: How-to
 draft: false
 ---
@@ -41,6 +42,28 @@ Ask for the answers in writing.
 2. Convert a drawing from start to finish.
 3. If it fails or stalls, it depends on something outside.
 4. Reconnect only if your IT team is happy with what it sends.
+
+## What "confidential" usually means here
+
+A drawing can be private for several reasons. A customer may own the design and forbid sharing it. The part may be for defence or another controlled field, with legal limits on where the file may go. Or it may simply be your own know-how, which a competitor would be glad to see. Check your contracts before choosing a method. They often decide it for you.
+
+## Set up a clean workstation
+
+1. Use one computer for the conversion work.
+2. Turn off cloud sync for the folders that hold drawings, including desktop and documents folders that sync by default.
+3. Save scans straight to that computer or your own server.
+4. Block its internet access at the router or firewall, so it does not depend on people remembering.
+5. Back up to a drive or server you control, and keep one copy somewhere else in your building or your own offsite store.
+
+## Offline does not mean safe by itself
+
+Keeping files off the internet closes one door. Others remain.
+
+- A memory stick can walk out of the building.
+- A drawing can be photographed on a phone.
+- A shared login hides who did what.
+
+Give each person their own account, limit who can copy the drawing folder, and keep a simple record of who received which file.
 
 ## Where ZAiFi CAD fits
 

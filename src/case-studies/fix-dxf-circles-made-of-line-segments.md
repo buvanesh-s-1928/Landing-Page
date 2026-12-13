@@ -3,6 +3,7 @@ title: Why is a circle in my DXF made of tiny line segments, and how do I fix it
 description: Auto-tracing follows the edge of the ink, so a round hole can come out as dozens of short straight lines. Replace each one with a real circle before you cut or dimension the part.
 date: 2026-12-01
 order: 5
+updated: 2026-12-13
 category: Fix
 draft: false
 ---
@@ -44,6 +45,31 @@ AutoCAD's [OVERKILL command](https://help.autodesk.com/cloudhelp/2020/ENU/AutoCA
 2. Compare each diameter with the written size.
 3. Compare the distance between hole centers with the drawing.
 4. Check that the outer outline is closed.
+
+## Is it lines, a polyline or a spline?
+
+Segments can hide in three forms, and each is treated differently.
+
+- **Separate lines.** Clicking selects one short piece. In AutoCAD, the LIST command names it a line.
+- **A polyline.** Clicking selects the whole ring, so it can pass for a circle. LIST shows many vertices with straight runs between them.
+- **A spline.** It looks smooth but is not a circle. It has no single diameter.
+
+A real circle reports a center and a radius. That is the test that matters.
+
+## Arcs are the same problem
+
+Rounded corners and slot ends break up the same way. Redraw them with an arc through three points, or use your program's fillet command on the two straight edges with the written radius. Fillet also makes the curve meet the lines smoothly, which hand-placed arcs often miss.
+
+## Do not just join them
+
+JOIN and PEDIT turn a pile of segments into one polyline. That helps a cutting program see a closed outline, and it makes selection easier. It does not make anything rounder. The flats are still there, now as one object.
+
+## Stop it at the source
+
+- Scan at 300 ppi or more, so curves have enough pixels.
+- Scan flat. A slant turns circles into ovals that no tool can read as circles.
+- Remove stains before tracing, so they do not add their own chains.
+- Choose a converter that creates circle and arc objects, and prove it on one sheet.
 
 ## About us
 
