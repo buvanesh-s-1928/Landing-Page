@@ -1,6 +1,8 @@
 {
   "redirects": [
     { "source": "/case-studies", "destination": "/blog/", "permanent": true },
+    { "source": "/case-studies/", "destination": "/blog/", "permanent": true },
+    { "source": "/case-studies/:slug/", "destination": "/blog/:slug/", "permanent": true },
     { "source": "/case-studies/:path*", "destination": "/blog/:path*", "permanent": true }
   ]
 }
