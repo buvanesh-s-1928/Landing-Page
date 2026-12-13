@@ -3,7 +3,6 @@ title: How much does it cost to convert paper engineering drawings to CAD?
 description: It depends mostly on the hours each sheet takes. We reckon about $150 and 48 hours per drawing for a manual redraw, but time one of your own sheets to get your real number.
 date: 2026-12-01
 order: 3
-category: Buying guide
 draft: false
 ---
 
@@ -41,7 +40,7 @@ These leave out overheads, software and checking. The hours are examples, not me
 
 Software changes where the time goes: less drawing, but you still check every sheet. Count that checking time when you compare.
 
-ZAiFi CAD has a [free preview](https://cad.zai-fi.com/) you can try on one sheet, with no sign-up. Shop & CAD Pro is in early access, and the offline edition for private drawings is set up as a custom pilot. For a rough comparison against manual redrawing, use the [calculator on our home page](/#compare).
+ZAiFi CAD has a [free preview](https://cad.zai-fi.com/) you can try on one sheet, with no sign-up. Shop & CAD Pro is in early access, and the offline edition for private drawings is set up as a custom pilot. For a rough comparison against manual redrawing, use the [calculator on our home page](/#bottleneck).
 
 ## Do you need to convert everything?
 

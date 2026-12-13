@@ -95,16 +95,42 @@ export const PLANS = [
   },
 ];
 
-export const STEPS = [
-  { title: 'Clean the scan', text: 'Stains, folds and specks are lifted off the ink.' },
-  { title: 'Redraw the shapes', text: 'Ink is measured and redrawn as lines, arcs and circles.' },
-  { title: 'Sort into layers', text: 'Outlines, centre lines and sizes are kept apart.' },
-  { title: 'Download the file', text: 'Take the DXF into your CAD program, plus SVG and JSON.' },
-];
-
-export const GLOSSARY = [
-  { term: 'DXF', def: 'A drawing file format that CAD, laser and CNC programs can read.' },
-  { term: 'Layer', def: 'A named group of lines, such as outline, centre lines or dimensions.' },
-  { term: 'Total least squares', def: 'Fits a straight line by the shortest distance from each ink pixel to it, so it works at any angle.' },
-  { term: 'Pratt fit', def: 'A method published in 1987 that finds the circle best matching the inked pixels, even on short arcs.' },
+export const NOTES = [
+  {
+    slug: 'traced-circle',
+    title: 'Why a traced circle comes back in 48 pieces',
+    summary: 'Tracing tools follow pixel edges, so one round hole turns into many short lines.',
+    body: [
+      'A tracing tool does not know what a circle is. It walks around the dark pixels and copies the edge with short straight lines. One round hole becomes dozens of pieces, broken where the ink faded and tangled wherever there was a coffee stain.',
+      'In CAD that means cleanup by hand. On a CNC machine it is worse: every piece becomes its own small move, so the tool stutters around what should be one smooth curve.',
+      'ZAiFi CAD treats the ink as a clue, not the answer. It collects the pixels that belong to a curve and asks which circle fits them best.',
+    ],
+  },
+  {
+    slug: 'total-least-squares',
+    title: 'How we fit straight lines, even upright ones',
+    summary: 'Measuring straight to the line works the same at every angle.',
+    body: [
+      'The simplest way to fit a line measures the error straight up and down. That works for flat lines and fails on nearly upright ones, and a drawing is full of those.',
+      'ZAiFi CAD measures the shortest distance from each ink pixel to the line instead, so an upright wall fits as well as a flat base. This is called total least squares. It gives the answer directly, with no settings to tune, and the same input always gives the same line.',
+    ],
+  },
+  {
+    slug: 'pratt-fit',
+    title: 'How we fit circles without guessing',
+    summary: 'A known math method finds the circle that matches your ink. No AI decides what you meant.',
+    body: [
+      'For curves, ZAiFi CAD uses Pratt’s circle fit, a method published in 1987. It finds the circle that best matches the inked pixels, and it stays accurate even on short arcs, where simpler methods tend to give circles that are too small.',
+      'Like the line fit, it always gives the same result for the same input. Nothing guesses what the drawing probably looked like. When your machinist works from the drawing, the shapes should come from the ink on the page.',
+    ],
+  },
+  {
+    slug: 'lookup-table',
+    title: 'Cleaning a sheet in under three seconds',
+    summary: 'Why a simple brightness table removes coffee stains and folds so quickly.',
+    body: [
+      'Most scan damage is about shade. Stains are warm middle tones, folds are soft shadows, and specks are scattered dots. Ink is the darkest and most even thing on the page.',
+      'A lookup table turns each shade of the scan into a new shade in a single pass, so separating ink from damage costs one table read per pixel. Run across the whole sheet at once, this is the core of how ZAiFi CAD clears coffee rings, folds and 4,000+ specks in under 3.0 seconds, with no cleanup by you first.',
+    ],
+  },
 ];

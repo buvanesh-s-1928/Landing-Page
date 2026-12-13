@@ -1,43 +1,35 @@
 ---
 import Logo from './Logo.astro';
+import MobileMenu from './react/MobileMenu';
 import { SITE, mailto } from '../config';
 
 const links = [
-  { href: '/#how', label: 'How it works' },
-  { href: '/#pricing', label: 'Pricing' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/#air-gapped', label: 'Offline edition' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '#top', label: 'How it works' },
+  { href: '#proof', label: 'Before & after' },
+  { href: '#arcs', label: 'True circles' },
+  { href: '#outputs', label: 'Your files' },
+  { href: '#air-gapped', label: 'Offline' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
 ];
-const pilot = mailto('ZAiFi CAD pilot');
+const pilotHref = mailto('ZAiFi CAD pilot');
 ---
 
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="brand" href="/" aria-label="ZAiFi CAD, home">
+<header class="nav" data-nav>
+  <div class="container nav__bar">
+    <a class="brand" href="#top" aria-label="ZAiFi CAD, back to top">
       <Logo />
-      <span>ZAiFi <small>CAD</small></span>
+      <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
     </a>
     <nav class="nav__links" aria-label="Primary">
-      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <ul>
+        {links.map((l) => <li><a href={l.href} data-navlink={l.href.slice(1)}>{l.label}</a></li>)}
+      </ul>
     </nav>
     <div class="nav__actions">
-      <a class="nav__pilot" href={pilot}>Book a pilot</a>
-      <a class="btn btn--sm nav__cta" href={SITE.appUrl}>Upload a drawing</a>
-      <details class="nav__menu">
-        <summary aria-label="Menu">
-          <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 3h20M0 11h20" stroke="currentColor" stroke-width="2" /></svg>
-        </summary>
-        <ul>
-          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-          <li><a href={pilot}>Book a pilot</a></li>
-          <li><a href={SITE.appUrl}>Upload a drawing</a></li>
-        </ul>
-      </details>
+      <a class="nav__pilot" href={pilotHref}>Book a pilot</a>
+      <a class="btn btn--primary btn--sm nav__cta" href={SITE.appUrl}>Upload a drawing</a>
+      <MobileMenu client:media="(max-width: 1100px)" links={links} pilotHref={pilotHref} />
     </div>
   </div>
 </header>
-<script>
-  // close the phone menu after picking a link on the same page
-  document.querySelectorAll('.nav__menu a').forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
-</script>

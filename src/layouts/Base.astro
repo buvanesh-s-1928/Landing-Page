@@ -1,10 +1,14 @@
 ---
 import '@fontsource-variable/archivo/standard.css';
+import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import '../styles/site.css';
+import '../styles/global.css';
+import '../styles/sections.css';
+import '../styles/islands.css';
+import '../styles/cinematic.css';
+import '../styles/finale.css';
+import '../styles/ambient.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
 
 interface Props {
@@ -12,10 +16,8 @@ interface Props {
   description: string;
   /** preload the hero scan: home page only */
   preload?: boolean;
-  /** set on articles: publication and last-change dates */
-  article?: { published: Date; modified: Date };
 }
-const { title, description, preload = false, article } = Astro.props;
+const { title, description, preload = true } = Astro.props;
 const base = Astro.site ?? new URL(SITE.url);
 const canonical = new URL(Astro.url.pathname, base).toString();
 const ogImage = new URL('/og.jpg', base).toString();
@@ -28,17 +30,15 @@ const ogImage = new URL('/og.jpg', base).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
-    <meta name="theme-color" content="#f2f1ec" />
+    <meta name="theme-color" content="#f1f3f2" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     {preload && <link rel="preload" href="/bh-001/scan-aligned.webp" as="image" type="image/webp" fetchpriority="high" />}
 
-    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -47,19 +47,17 @@ const ogImage = new URL('/og.jpg', base).toString();
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A torn, coffee-stained bearing housing blueprint next to the clean 2D CAD drawing ZAiFi CAD rebuilt from it." />
-    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
-    {article && <meta property="article:modified_time" content={article.modified.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
     <slot name="head" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <noscript><style>.cine{height:auto}.cine__stage{position:relative;margin-top:0;--fade:1;--ann:1;--tilt:0}.cine__layer path[data-o]{stroke-dashoffset:0}.cine__hint,.cine__progress,.cine__rail,.cine__ctas button{display:none}</style></noscript>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Nav />
+    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
-    <Footer />
   </body>
 </html>

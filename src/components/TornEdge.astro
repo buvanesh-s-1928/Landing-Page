@@ -1,0 +1,29 @@
+---
+/**
+ * A deckled, hand-torn paper edge. Seeded, so it is identical on every build.
+ * `side="top"` sits on the top of a dark section (page paper torn over it);
+ * `side="bottom"` mirrors it for the lower edge.
+ */
+interface Props { side: 'top' | 'bottom'; seed?: number }
+const { side, seed = 7 } = Astro.props;
+
+let s = seed;
+const rand = () => {
+  s = (s * 16807) % 2147483647;
+  return (s - 1) / 2147483646;
+};
+const W = 1440;
+const pts: string[] = [];
+let x = 0;
+while (x <= W) {
+  const y = 6 + rand() * 14 + Math.sin(x / 97) * 3;
+  pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+  x += 6 + rand() * 14;
+}
+pts.push(`${W} ${(10 + rand() * 8).toFixed(1)}`);
+const d = `M0 0L${pts.join('L')}L${W} 0Z`;
+---
+
+<svg class={`torn torn--${side}`} viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d={d} />
+</svg>

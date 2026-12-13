@@ -3,7 +3,6 @@ title: Can a torn or coffee-stained drawing still be converted to CAD?
 description: Usually yes, if you can still read the lines and sizes. Stains can often be separated from ink, but nothing can bring back a number that is torn off or unreadable.
 date: 2026-12-01
 order: 2
-category: How-to
 draft: false
 ---
 
@@ -57,4 +56,4 @@ This is the pair shown on our home page: a torn, stained drawing of a bearing ho
 
 - Pieces of the drawing are missing, or key sizes cannot be read.
 - You need a 3D model. ZAiFi CAD is for 2D drawings.
-- The drawing is confidential. The [free preview](https://cad.zai-fi.com/) runs on our servers; see [the offline options](/blog/digitize-confidential-drawings-offline/).
+- The drawing is confidential. The [free preview](https://cad.zai-fi.com/) runs on our servers; see [the offline options](/case-studies/digitize-confidential-drawings-offline/).

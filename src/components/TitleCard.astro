@@ -1,0 +1,167 @@
+---
+/**
+ * Closing title card: the ZAiFi wordmark goes through the product's own pipeline.
+ * A hand-inked, coffee-stained scrap -> scanner sweep -> true CAD construction
+ * (datums, outlines, grips, center marks, dimensions) -> the finished wordmark and a title block.
+ * Geometry is the real Archivo outline (src/data/wordmark.json). Scrubbed by scroll in motion.ts.
+ */
+import wm from '../data/wordmark.json';
+import { SITE } from '../config';
+
+const Z = wm.zaifi;
+const C = wm.cad;
+const CAD_S = 0.4;
+const CAD_X = Z.width + 190;
+const RIGHT = CAD_X + C.width * CAD_S;
+const VB = { x: -330, y: -1010, w: RIGHT + 330 + 150, h: 1010 + 430 };
+
+// seeded torn scrap around the hand-lettered word
+let s = 41;
+const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+const S = { x0: -190, y0: -930, x1: 2540, y1: 250 };
+const edge = (ax: number, ay: number, bx: number, by: number, amp: number) => {
+  const pts: string[] = [];
+  const n = Math.max(8, Math.round(Math.hypot(bx - ax, by - ay) / 34));
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    const nx = -(by - ay), ny = bx - ax, nl = Math.hypot(nx, ny);
+    const j = (rnd() - 0.5) * amp;
+    pts.push(`${(ax + (bx - ax) * t + (nx / nl) * j).toFixed(1)} ${(ay + (by - ay) * t + (ny / nl) * j).toFixed(1)}`);
+  }
+  return pts;
+};
+const scrap = 'M' + [
+  ...edge(S.x0, S.y0, S.x1, S.y0 + 40, 26),
+  ...edge(S.x1, S.y0 + 40, S.x1 - 30, S.y1, 34),
+  ...edge(S.x1 - 30, S.y1, S.x0 + 20, S.y1 - 20, 28),
+  ...edge(S.x0 + 20, S.y1 - 20, S.x0, S.y0, 30),
+].join('L') + 'Z';
+
+const f = (n: number) => Math.round(n * 10) / 10;
+const zBox = { x0: Z.glyphs[0].box[0], x1: Z.glyphs[Z.glyphs.length - 1].box[2] };
+const iGlyph = Z.glyphs.find((g) => g.ch === 'i')!;
+const iStem = iGlyph.contours.reduce((a, c) => (c.box[3] - c.box[1] > a.box[3] - a.box[1] ? c : a));
+const dots = Z.glyphs.filter((g) => g.ch === 'i').map((g) => {
+  const c = g.contours.reduce((a, b) => (b.box[3] - b.box[1] < a.box[3] - a.box[1] ? b : a));
+  return { cx: (c.box[0] + c.box[2]) / 2, cy: (c.box[1] + c.box[3]) / 2 };
+});
+const datums = [
+  { y: -Z.cap, label: `cap height · ${Z.cap.toFixed(1)}` },
+  { y: -Z.xh, label: `x-height · ${Z.xh.toFixed(1)}` },
+  { y: 0, label: 'baseline · 0' },
+];
+const arrow = (x: number, y: number, dx: number, dy: number) => {
+  const L = 46, H = 15;
+  const bx = x - dx * L, by = y - dy * L;
+  return `M${f(x)} ${f(y)}L${f(bx - dy * H)} ${f(by + dx * H)}L${f(bx + dy * H)} ${f(by - dx * H)}Z`;
+};
+const year = new Date().getFullYear();
+---
+
+<section class="fin" aria-label="ZAiFi CAD" data-fin>
+  <div class="fin__stage">
+    <svg class="fin__svg" viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} role="img" aria-labelledby="fin-t">
+      <title id="fin-t">ZAiFi CAD: a hand-inked, stained wordmark scanned and rebuilt as a dimensioned CAD drawing</title>
+      <defs>
+        <filter id="fin-hand" x="-5%" y="-20%" width="110%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="48" xChannelSelector="R" yChannelSelector="G" data-fin-wobble />
+        </filter>
+        <filter id="fin-blur"><feGaussianBlur stdDeviation="14" /></filter>
+        <clipPath id="fin-dirty"><rect data-fin-dirty x="-400" y="-1100" width="4200" height="1600" /></clipPath>
+        <clipPath id="fin-clean"><rect data-fin-clean x="-400" y="-1100" width="0" height="1600" /></clipPath>
+        <clipPath id="fin-datum"><rect data-fin-datum x="-400" y="-1100" width="0" height="1600" /></clipPath>
+      </defs>
+
+      <!-- the scrap: stained on the right of the scanner, clean on the left -->
+      <g class="fin__scrap" data-fin-scrap>
+        <path d={scrap} class="fin__scrap-shadow" transform="translate(18 26)" />
+        <path d={scrap} class="fin__scrap-old" clip-path="url(#fin-dirty)" />
+        <path d={scrap} class="fin__scrap-new" clip-path="url(#fin-clean)" />
+        <g clip-path="url(#fin-dirty)" class="fin__stains">
+          <circle cx="2120" cy="-300" r="250" class="fin__ring" filter="url(#fin-blur)" />
+          <ellipse cx="420" cy="-120" rx="300" ry="130" class="fin__blot" filter="url(#fin-blur)" />
+          <ellipse cx="1480" cy="160" rx="420" ry="60" class="fin__blot" filter="url(#fin-blur)" />
+          <path d="M-120 -560 C 500 -600, 1200 -470, 2480 -520" class="fin__fold" />
+        </g>
+      </g>
+
+      <!-- hand-inked lettering, straightened by the scan -->
+      <g class="fin__hand" data-fin-hand filter="url(#fin-hand)">
+        {Z.glyphs.map((g) => <path d={g.d} />)}
+        <text x="2290" y="-260" class="fin__q">?</text>
+        <text x="-90" y="150" class="fin__note">DRG. NO. ZF-001 ?   SCALE 1:1 ?</text>
+      </g>
+
+      <line class="fin__laser" data-fin-laser x1="0" y1="-960" x2="0" y2="300" />
+
+      <!-- construction: datums -->
+      <g class="fin__datums" clip-path="url(#fin-datum)" data-fin-cons>
+        {datums.map((d) => (
+          <g>
+            <line x1={-300} y1={d.y} x2={RIGHT + 120} y2={d.y} />
+            <text x={-300} y={d.y - 22}>{d.label}</text>
+          </g>
+        ))}
+        {dots.map((d) => <path class="fin__cm" d={`M${f(d.cx - 90)} ${f(d.cy)}H${f(d.cx + 90)}M${f(d.cx)} ${f(d.cy - 90)}V${f(d.cy + 90)}`} />)}
+      </g>
+
+      <!-- the rebuilt word: outlines, grips, fill -->
+      <g class="fin__fill" data-fin-fill>
+        {Z.glyphs.map((g) => <path d={g.d} />)}
+      </g>
+      <g class="fin__outline" data-fin-outline>
+        {Z.glyphs.map((g) => <path d={g.d} pathLength="1" />)}
+      </g>
+      <g class="fin__grips" data-fin-grips>
+        {Z.glyphs.map((g, gi) => (
+          <g data-gi={gi}>
+            {g.contours.flatMap((c) => c.nodes).map(([x, y]) => <rect x={x - 13} y={y - 13} width="26" height="26" />)}
+          </g>
+        ))}
+      </g>
+
+      <!-- dimensions -->
+      <g class="fin__dims" data-fin-dims>
+        <g>
+          <path d={`M${f(zBox.x0)} 70V250M${f(zBox.x1)} 70V250`} />
+          <path d={`M${f(zBox.x0)} 210H${f(zBox.x1)}`} />
+          <path class="fin__arrow" d={arrow(zBox.x0, 210, -1, 0)} />
+          <path class="fin__arrow" d={arrow(zBox.x1, 210, 1, 0)} />
+          <text x={(zBox.x0 + zBox.x1) / 2} y="186">{(zBox.x1 - zBox.x0).toFixed(1)}</text>
+        </g>
+        <g>
+          <path d={`M-40 ${-Z.cap}H-190M-40 0H-190`} />
+          <path d={`M-150 ${-Z.cap}V0`} />
+          <path class="fin__arrow" d={arrow(-150, -Z.cap, 0, -1)} />
+          <path class="fin__arrow" d={arrow(-150, 0, 0, 1)} />
+          <text x="-180" y={-Z.cap / 2} class="fin__vtext" transform={`rotate(-90 -180 ${-Z.cap / 2})`}>{Z.cap.toFixed(1)}</text>
+        </g>
+        <g>
+          <path d={`M${f(iStem.box[0])} -560V-860M${f(iStem.box[2])} -560V-860`} />
+          <path d={`M${f(iStem.box[0] - 120)} -820H${f(iStem.box[2] + 120)}`} />
+          <path class="fin__arrow" d={arrow(iStem.box[0], -820, 1, 0)} />
+          <path class="fin__arrow" d={arrow(iStem.box[2], -820, -1, 0)} />
+          <text x={(iStem.box[0] + iStem.box[2]) / 2} y="-856">{(iStem.box[2] - iStem.box[0]).toFixed(1)}</text>
+        </g>
+      </g>
+
+      <!-- CAD, drawn second -->
+      <g transform={`translate(${CAD_X} 0) scale(${CAD_S})`}>
+        <g class="fin__cad-fill" data-fin-cadfill>{C.glyphs.map((g) => <path d={g.d} />)}</g>
+        <g class="fin__cad-outline" data-fin-cadoutline>{C.glyphs.map((g) => <path d={g.d} pathLength="1" />)}</g>
+      </g>
+    </svg>
+
+    <p class="fin__cap" data-fin-cap aria-hidden="true"></p>
+
+    <dl class="fin__tb" data-fin-tb>
+      <div class="fin__tb-wide"><dt>Part name</dt><dd>ZAiFi CAD</dd></div>
+      <div><dt>Drg. no.</dt><dd>ZF-001</dd></div>
+      <div><dt>Scale</dt><dd>1:1</dd></div>
+      <div><dt>Material</dt><dd>Rust</dd></div>
+      <div><dt>Rev.</dt><dd>A, {year}</dd></div>
+      <div class="fin__tb-wide"><dt>Drawn by</dt><dd>{SITE.company}, {SITE.city}</dd></div>
+    </dl>
+  </div>
+</section>

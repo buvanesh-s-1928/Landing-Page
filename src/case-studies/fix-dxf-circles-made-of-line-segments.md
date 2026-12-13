@@ -3,7 +3,6 @@ title: Why is a circle in my DXF made of tiny line segments, and how do I fix it
 description: Auto-tracing follows the edge of the ink, so a round hole can come out as dozens of short straight lines. Replace each one with a real circle before you cut or dimension the part.
 date: 2026-12-01
 order: 5
-category: Fix
 draft: false
 ---
 
